@@ -37,5 +37,31 @@
     "approved": true,
     "dateAdded": "2026-11-30",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "gaming-content-steal-an-egg-admin-abuse-eggs",
+    "title": "I Opened ADMIN ABUSE Eggs in Steal an Egg!",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\sample1\\I Opened ADMIN ABUSE Eggs in Steal an Egg! _ Roblox.mp4",
+    "fileName": "I Opened ADMIN ABUSE Eggs in Steal an Egg! _ Roblox.mp4",
+    "destinationVideo": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs.mp4",
+    "destinationPoster": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster.jpg",
+    "category": "Gaming Content",
+    "displayCategory": "Gaming Content",
+    "approved": true,
+    "dateAdded": "2026-11-30",
+    "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "gaming-content-corridor-2-scariest-anomalies",
+    "title": "We Found the SCARIEST Anomalies in Corridor 2!",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\sample1\\We Found the SCARIEST Anomalies in Corridor 2! _ Roblox.mp4",
+    "fileName": "We Found the SCARIEST Anomalies in Corridor 2! _ Roblox.mp4",
+    "destinationVideo": "/assets/gaming-content/corridor-2-scariest-anomalies.mp4",
+    "destinationPoster": "/assets/gaming-content/corridor-2-scariest-anomalies-poster.jpg",
+    "category": "Gaming Content",
+    "displayCategory": "Gaming Content",
+    "approved": true,
+    "dateAdded": "2026-11-30",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]

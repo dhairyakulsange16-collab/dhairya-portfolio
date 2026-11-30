@@ -270,6 +270,56 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    "id": "gaming-content-steal-an-egg-admin-abuse-eggs",
+    "title": "I Opened ADMIN ABUSE Eggs in Steal an Egg!",
+    "category": "Gaming Content",
+    "folder": "Gaming Content",
+    "folderSlug": "gaming-content",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "videoPath": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs.mp4",
+    "posterPath": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster.jpg",
+    "duration": "1:08",
+    "durationSec": 67.9,
+    "resolution": "720x1280",
+    "sizeFormatted": "30.3 MB",
+    "driveFileId": "manual-local-steal-an-egg-admin-abuse-eggs",
+    "driveFileName": "I Opened ADMIN ABUSE Eggs in Steal an Egg! _ Roblox.mp4",
+    "tags": [
+      "Gaming",
+      "Roblox",
+      "Vertical",
+      "Edit"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-11-30"
+  },
+  {
+    "id": "gaming-content-corridor-2-scariest-anomalies",
+    "title": "We Found the SCARIEST Anomalies in Corridor 2!",
+    "category": "Gaming Content",
+    "folder": "Gaming Content",
+    "folderSlug": "gaming-content",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "videoPath": "/assets/gaming-content/corridor-2-scariest-anomalies.mp4",
+    "posterPath": "/assets/gaming-content/corridor-2-scariest-anomalies-poster.jpg",
+    "duration": "1:11",
+    "durationSec": 71.2,
+    "resolution": "720x1280",
+    "sizeFormatted": "19.3 MB",
+    "driveFileId": "manual-local-corridor-2-scariest-anomalies",
+    "driveFileName": "We Found the SCARIEST Anomalies in Corridor 2! _ Roblox.mp4",
+    "tags": [
+      "Gaming",
+      "Roblox",
+      "Vertical",
+      "Edit"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-11-30"
+  },
+  {
     "id": "gaming-content-copy-of-memeso",
     "title": "Copy of memeso",
     "category": "Gaming Content",
