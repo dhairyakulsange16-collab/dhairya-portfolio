@@ -716,6 +716,32 @@ export const PROJECTS: Project[] = [
     "dateAdded": "2026-11-26"
   },
   {
+    "id": "talking-head-videos-roast-edit",
+    "title": "Roast Edit",
+    "category": "Talking Head & Reels",
+    "folder": "Talking Head Videos",
+    "folderSlug": "talking-head-videos",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "videoPath": "/assets/talking-head-videos/roast-edit.mp4",
+    "posterPath": "/assets/talking-head-videos/roast-edit-poster.jpg",
+    "duration": "0:17",
+    "durationSec": 17.1,
+    "resolution": "1080x1920",
+    "sizeFormatted": "8.3 MB",
+    "driveFileId": "manual-local-roast-edit",
+    "driveFileName": "Roast edit.mp4",
+    "tags": [
+      "Talking Head",
+      "Roast",
+      "Comedy",
+      "Edit",
+      "Vertical"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-11-30"
+  },
+  {
     "id": "talking-head-videos-26-bn-event",
     "title": "26 BN Event",
     "category": "Talking Head & Reels",

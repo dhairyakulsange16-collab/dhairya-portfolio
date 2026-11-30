@@ -35,7 +35,7 @@ The gallery and project metrics read from `src/data/projects.ts`. Run the follow
 python tools/verify_drive.py
 ```
 
-Drive records are matched against the local mapping in `tools`. Ash Frames and Nishant Reel are the approved local exceptions listed in `tools/manual-sources.json`. The media pipeline adds missing Drive entries and preserves existing catalog entries. Originals remain outside the public assets directory.
+Drive records are matched against the local mapping in `tools`. Ash Frames, Nishant Reel, and Roast Edit are the approved local exceptions listed in `tools/manual-sources.json`. The media pipeline adds missing Drive entries and preserves existing catalog entries. Originals remain outside the public assets directory.
 
 ## Getting Started Locally
 
