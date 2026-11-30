@@ -320,6 +320,30 @@ export const PROJECTS: Project[] = [
     "dateAdded": "2026-11-30"
   },
   {
+    "id": "gaming-content-mental-hospital",
+    "title": "Mental Hospital",
+    "category": "Gaming Content",
+    "folder": "Gaming Content",
+    "folderSlug": "gaming-content",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "videoPath": "/assets/gaming-content/mental-hospital.mp4",
+    "posterPath": "/assets/gaming-content/mental-hospital-poster.jpg",
+    "duration": "0:26",
+    "durationSec": 25.9,
+    "resolution": "1080x1920",
+    "sizeFormatted": "17.2 MB",
+    "driveFileId": "manual-local-mental-hospital",
+    "driveFileName": "Mental Hospital_3.mp4",
+    "tags": [
+      "Gaming",
+      "Edit",
+      "Vertical"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-11-30"
+  },
+  {
     "id": "gaming-content-copy-of-memeso",
     "title": "Copy of memeso",
     "category": "Gaming Content",

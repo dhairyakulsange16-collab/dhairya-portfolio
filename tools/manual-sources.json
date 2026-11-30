@@ -63,5 +63,18 @@
     "approved": true,
     "dateAdded": "2026-11-30",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "gaming-content-mental-hospital",
+    "title": "Mental Hospital",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\Yash\\V1\\Mental Hospital_3.mp4",
+    "fileName": "Mental Hospital_3.mp4",
+    "destinationVideo": "/assets/gaming-content/mental-hospital.mp4",
+    "destinationPoster": "/assets/gaming-content/mental-hospital-poster.jpg",
+    "category": "Gaming Content",
+    "displayCategory": "Gaming Content",
+    "approved": true,
+    "dateAdded": "2026-11-30",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
