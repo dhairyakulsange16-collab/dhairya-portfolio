@@ -554,6 +554,36 @@ export const PROJECTS: Project[] = [
     "blurDataURL": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJYwDDNYx27OzUaxgajT8nyWXEmeQA/u7B93kkCFrhu2VF44OyRtZzUDZjMUhMN68MMLUHfFQJDo0iuS2XAIaITtB27M9PPxLmCqW8/mXUbwSZCRYfdmaPejom+4Vb6OvjfOXRI/+3GY3XoAa64CnevAbUxdZqT5LrXnm77CN8HMdGdg742Czd/baahrc5iE/AGFivNimTTbNRZ7h5gAAA"
   },
   {
+    "id": "outdoor-shoot-nice-music",
+    "title": "Nice Music",
+    "category": "Outdoor Shoots",
+    "folder": "Outdoor Shoot",
+    "folderSlug": "outdoor-shoot",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "posterPath": "/assets/outdoor-shoot/nice-music-poster-lg.webp",
+    "duration": "0:27",
+    "durationSec": 26.8,
+    "resolution": "1080x1920",
+    "sizeFormatted": "16.7 MB",
+    "driveFileId": "manual-local-nice-music",
+    "driveFileName": "Nice Music.mp4",
+    "tags": [
+      "Music",
+      "Outdoor",
+      "Edit",
+      "Vertical"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-12-07",
+    "previewSrc": "/assets/outdoor-shoot/nice-music-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/nice-music-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/nice-music-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/nice-music-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/nice-music-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoQABwAPtFUo0uoJKMhsAgBABoJZgCdAYyA33Hx8zeOkVEm6p5egAD5Ungd3srf6ivH6WNQmdioSmaYraSian3HtaCFkihr+xYeu9qNGsyDO5va0b0MFeX/8ixtQmGRYCpRyacINm70ZNuMazySFXlrrDJvewJjQRuQXr61UqeoIM5qLUX/Iny5TPEav21g9MndG3wfvjGyLy3pvAMK7CAA"
+  },
+  {
     "id": "outdoor-shoot-99-stores",
     "title": "99 Stores",
     "category": "Outdoor Shoots",

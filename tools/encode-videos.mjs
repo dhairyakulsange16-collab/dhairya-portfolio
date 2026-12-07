@@ -7,12 +7,13 @@ const ROOT = process.cwd();
 const PROJECTS_PATH = path.join(ROOT, 'src', 'data', 'projects.ts');
 const MANIFEST_PATH = path.join(ROOT, 'tools', 'encoded-manifest.json');
 
-const projectsContent = fs.readFileSync(PROJECTS_PATH, 'utf8');
-const projectsMatch = projectsContent.match(/export const PROJECTS: Project\[\] = (\[[\s\S]*?\]);/);
-if (!projectsMatch) {
-  throw new Error('Could not parse PROJECTS from src/data/projects.ts');
+function getArg(flag) {
+  const idx = process.argv.indexOf(flag);
+  if (idx !== -1 && idx + 1 < process.argv.length) {
+    return process.argv[idx + 1];
+  }
+  return null;
 }
-const projects = JSON.parse(projectsMatch[1]);
 
 function probeVideo(filePath) {
   const out = execFileSync('ffprobe', [
@@ -51,23 +52,18 @@ function formatKB(bytes) {
   return (bytes / 1024).toFixed(0) + ' KB';
 }
 
-const manifest = [];
-let idx = 0;
-
-for (const project of projects) {
-  idx++;
-  const relVideo = project.videoPath || project.hdSrc;
-  const relPoster = project.posterPath || project.posterLg;
-  if (!relVideo || !relPoster) {
-    throw new Error(`Missing videoPath or posterPath for ${project.id}`);
+async function encodeSingleAsset({
+  id,
+  metaSource,
+  dirAbs,
+  webDir,
+  rawBase,
+  posterSourcePath,
+  origSize
+}) {
+  if (!fs.existsSync(dirAbs)) {
+    fs.mkdirSync(dirAbs, { recursive: true });
   }
-
-  const absSourceVideo = path.join(ROOT, 'public', relVideo.replace(/^\//, ''));
-  const absSourcePoster = path.join(ROOT, 'public', relPoster.replace(/^\//, ''));
-
-  const dirAbs = path.dirname(absSourceVideo);
-  const webDir = path.dirname(relVideo).replace(/\\/g, '/');
-  const rawBase = path.basename(relVideo, path.extname(relVideo)).replace(/-(prev|sd|hd)$/, '');
 
   const prevName = `${rawBase}-prev.mp4`;
   const sdName = `${rawBase}-sd.mp4`;
@@ -81,10 +77,6 @@ for (const project of projects) {
   const posterSmAbs = path.join(dirAbs, posterSmName);
   const posterLgAbs = path.join(dirAbs, posterLgName);
 
-  const origSize = fs.existsSync(absSourceVideo) ? fs.statSync(absSourceVideo).size : 0;
-
-  // Check if video is source-readable (might have been deleted in later phase if re-run)
-  const metaSource = fs.existsSync(absSourceVideo) ? absSourceVideo : hdAbs;
   const info = probeVideo(metaSource);
   const shortSide = Math.min(info.width, info.height);
   const isPortrait = info.height > info.width;
@@ -181,8 +173,34 @@ for (const project of projects) {
     }
   }
 
-  // 4. Posters: 640w WebP, 1280w WebP (quality 75, no upscale), plus 16w blurDataURL
-  const posterInput = fs.existsSync(absSourcePoster) ? absSourcePoster : posterLgAbs;
+  // 4. Posters: if no posterSourcePath provided, extract real frames around 20-30% and pick richest frame
+  let tempCandidateDir = null;
+  let posterInput = posterSourcePath && fs.existsSync(posterSourcePath) ? posterSourcePath : null;
+  if (!posterInput) {
+    if (fs.existsSync(posterLgAbs) && fs.statSync(posterLgAbs).size >= 500) {
+      posterInput = posterLgAbs;
+    } else {
+      tempCandidateDir = path.join(ROOT, 'tools', `tmp_posters_${rawBase}`);
+      fs.mkdirSync(tempCandidateDir, { recursive: true });
+      const fractions = [0.20, 0.23, 0.26, 0.29];
+      let bestPath = null;
+      let maxBytes = 0;
+      for (const f of fractions) {
+        const ts = Math.max(0.5, info.duration * f).toFixed(2);
+        const outImg = path.join(tempCandidateDir, `frame_${ts}.png`);
+        runFfmpeg(['-ss', ts, '-i', hdAbs, '-frames:v', '1', outImg]);
+        if (fs.existsSync(outImg)) {
+          const sz = fs.statSync(outImg).size;
+          if (sz > maxBytes) {
+            maxBytes = sz;
+            bestPath = outImg;
+          }
+        }
+      }
+      posterInput = bestPath;
+    }
+  }
+
   if (!fs.existsSync(posterSmAbs) || fs.statSync(posterSmAbs).size < 500) {
     const tmpSm = posterSmAbs + '.tmp.webp';
     await sharp(posterInput)
@@ -199,24 +217,23 @@ for (const project of projects) {
       .toFile(tmpLg);
     fs.renameSync(tmpLg, posterLgAbs);
   }
+
   const blurBuf = await sharp(posterInput)
     .resize({ width: 16 })
     .webp({ quality: 50 })
     .toBuffer();
   const blurDataURL = `data:image/webp;base64,${blurBuf.toString('base64')}`;
 
-  const prevSize = fs.statSync(prevAbs).size;
-  const sdSize = fs.statSync(sdAbs).size;
-  const hdSize = fs.statSync(hdAbs).size;
-  const smSize = fs.statSync(posterSmAbs).size;
-  const lgSize = fs.statSync(posterLgAbs).size;
+  if (tempCandidateDir && fs.existsSync(tempCandidateDir)) {
+    fs.rmSync(tempCandidateDir, { recursive: true, force: true });
+  }
 
-  const pctSaved = origSize > 0 ? (((origSize - sdSize) / origSize) * 100).toFixed(1) : '0.0';
-  console.log(`[${String(idx).padStart(2, '0')}/${projects.length}] ${rawBase} | orig: ${formatMB(origSize)} -> prev: ${formatKB(prevSize)} | sd: ${formatMB(sdSize)} (${pctSaved}% saved vs orig) | hd: ${formatMB(hdSize)} | posters: ${formatKB(smSize)}/${formatKB(lgSize)}`);
-
-  manifest.push({
-    id: project.id,
+  return {
+    id,
     rawBase,
+    info,
+    aspect: isPortrait ? '9:16' : (info.width === info.height ? '9:16' : '16:9'),
+    orientation: isPortrait ? '9:16 Vertical' : (info.width === info.height ? '1:1 Square' : '16:9 Horizontal'),
     previewSrc: `${webDir}/${prevName}`,
     sdSrc: `${webDir}/${sdName}`,
     hdSrc: `${webDir}/${hdName}`,
@@ -224,33 +241,114 @@ for (const project of projects) {
     posterLg: `${webDir}/${posterLgName}`,
     blurDataURL,
     origSize,
-    prevSize,
-    sdSize,
-    hdSize,
-    smSize,
-    lgSize
-  });
+    prevSize: fs.statSync(prevAbs).size,
+    sdSize: fs.statSync(sdAbs).size,
+    hdSize: fs.statSync(hdAbs).size,
+    smSize: fs.statSync(posterSmAbs).size,
+    lgSize: fs.statSync(posterLgAbs).size
+  };
 }
 
-fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+const singleSrc = getArg('--src');
+const singleSlug = getArg('--slug');
+const singleCat = getArg('--category');
 
-console.log('\n=== ENCODING SUMMARY TABLE ===');
-console.log('| # | Slug | Old Size | Preview | SD | HD | HD Saving vs Old | SD Saving vs Old |');
-console.log('|---|------|----------|---------|----|----|------------------|------------------|');
-manifest.forEach((m, i) => {
-  const hdSav = m.origSize > 0 ? (((m.origSize - m.hdSize) / m.origSize) * 100).toFixed(1) + '%' : 'N/A';
-  const sdSav = m.origSize > 0 ? (((m.origSize - m.sdSize) / m.origSize) * 100).toFixed(1) + '%' : 'N/A';
-  console.log(`| ${i + 1} | ${m.rawBase} | ${formatMB(m.origSize)} | ${formatKB(m.prevSize)} | ${formatMB(m.sdSize)} | ${formatMB(m.hdSize)} | ${hdSav} | ${sdSav} |`);
-});
+if (singleSrc) {
+  if (!singleSlug || !singleCat) {
+    throw new Error('When using --src, both --slug and --category are required.');
+  }
+  if (!fs.existsSync(singleSrc)) {
+    throw new Error(`Source file not found: ${singleSrc}`);
+  }
+  const dirAbs = path.join(ROOT, 'public', 'assets', singleCat);
+  const webDir = `/assets/${singleCat}`;
+  const origSize = fs.statSync(singleSrc).size;
+  const posterArg = getArg('--poster');
 
-const sum = (k) => manifest.reduce((a, b) => a + b[k], 0);
-console.log(`\nTOTALS (${manifest.length} videos):`);
-console.log(`  Old Videos: ${formatMB(sum('origSize'))}`);
-console.log(`  Previews:   ${formatMB(sum('prevSize'))}`);
-console.log(`  SD Set:     ${formatMB(sum('sdSize'))}`);
-console.log(`  HD Set:     ${formatMB(sum('hdSize'))}`);
-console.log(`  New Total (Prev + SD + HD + WebP Posters): ${formatMB(sum('prevSize') + sum('sdSize') + sum('hdSize') + sum('smSize') + sum('lgSize'))}`);
-const maxHd = manifest.reduce((a, b) => (b.hdSize > a.hdSize ? b : a), manifest[0]);
-console.log(`  Largest HD file: ${maxHd.rawBase}-hd.mp4 (${formatMB(maxHd.hdSize)})`);
-const maxPrev = manifest.reduce((a, b) => (b.prevSize > a.prevSize ? b : a), manifest[0]);
-console.log(`  Largest Preview file: ${maxPrev.rawBase}-prev.mp4 (${formatKB(maxPrev.prevSize)})`);
+  const res = await encodeSingleAsset({
+    id: `${singleCat}-${singleSlug}`,
+    metaSource: singleSrc,
+    dirAbs,
+    webDir,
+    rawBase: singleSlug,
+    posterSourcePath: posterArg,
+    origSize
+  });
+
+  const hdSav = (((res.origSize - res.hdSize) / res.origSize) * 100).toFixed(1) + '%';
+  const sdSav = (((res.origSize - res.sdSize) / res.origSize) * 100).toFixed(1) + '%';
+  console.log('\n=== SINGLE ASSET ENCODING SUMMARY ===');
+  console.log('| Slug | Orientation | Resolution | Duration | Original | Preview | SD | HD | Poster SM | Poster LG | HD Saving | SD Saving |');
+  console.log('|------|-------------|------------|----------|----------|---------|----|----|-----------|-----------|-----------|-----------|');
+  console.log(`| ${res.rawBase} | ${res.orientation} | ${res.info.width}x${res.info.height} | ${res.info.duration.toFixed(2)}s | ${formatMB(res.origSize)} | ${formatKB(res.prevSize)} | ${formatMB(res.sdSize)} | ${formatMB(res.hdSize)} | ${formatKB(res.smSize)} | ${formatKB(res.lgSize)} | ${hdSav} | ${sdSav} |`);
+
+  fs.writeFileSync(path.join(ROOT, 'tools', `encoded-${singleSlug}.json`), JSON.stringify(res, null, 2));
+  console.log(`\nSaved metadata: tools/encoded-${singleSlug}.json`);
+} else {
+  const projectsContent = fs.readFileSync(PROJECTS_PATH, 'utf8');
+  const projectsMatch = projectsContent.match(/export const PROJECTS: Project\[\] = (\[[\s\S]*?\]);/);
+  if (!projectsMatch) {
+    throw new Error('Could not parse PROJECTS from src/data/projects.ts');
+  }
+  const projects = JSON.parse(projectsMatch[1]);
+
+  const manifest = [];
+  let idx = 0;
+
+  for (const project of projects) {
+    idx++;
+    const relVideo = project.videoPath || project.hdSrc;
+    const relPoster = project.posterPath || project.posterLg;
+    if (!relVideo || !relPoster) {
+      throw new Error(`Missing videoPath or posterPath for ${project.id}`);
+    }
+
+    const absSourceVideo = path.join(ROOT, 'public', relVideo.replace(/^\//, ''));
+    const absSourcePoster = path.join(ROOT, 'public', relPoster.replace(/^\//, ''));
+
+    const dirAbs = path.dirname(absSourceVideo);
+    const webDir = path.dirname(relVideo).replace(/\\/g, '/');
+    const rawBase = path.basename(relVideo, path.extname(relVideo)).replace(/-(prev|sd|hd)$/, '');
+
+    const origSize = fs.existsSync(absSourceVideo) ? fs.statSync(absSourceVideo).size : 0;
+    const metaSource = fs.existsSync(absSourceVideo) ? absSourceVideo : path.join(dirAbs, `${rawBase}-hd.mp4`);
+
+    const res = await encodeSingleAsset({
+      id: project.id,
+      metaSource,
+      dirAbs,
+      webDir,
+      rawBase,
+      posterSourcePath: absSourcePoster,
+      origSize
+    });
+
+    const pctSaved = origSize > 0 ? (((origSize - res.sdSize) / origSize) * 100).toFixed(1) : '0.0';
+    console.log(`[${String(idx).padStart(2, '0')}/${projects.length}] ${rawBase} | orig: ${formatMB(origSize)} -> prev: ${formatKB(res.prevSize)} | sd: ${formatMB(res.sdSize)} (${pctSaved}% saved vs orig) | hd: ${formatMB(res.hdSize)} | posters: ${formatKB(res.smSize)}/${formatKB(res.lgSize)}`);
+
+    manifest.push(res);
+  }
+
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+
+  console.log('\n=== ENCODING SUMMARY TABLE ===');
+  console.log('| # | Slug | Old Size | Preview | SD | HD | HD Saving vs Old | SD Saving vs Old |');
+  console.log('|---|------|----------|---------|----|----|------------------|------------------|');
+  manifest.forEach((m, i) => {
+    const hdSav = m.origSize > 0 ? (((m.origSize - m.hdSize) / m.origSize) * 100).toFixed(1) + '%' : 'N/A';
+    const sdSav = m.origSize > 0 ? (((m.origSize - m.sdSize) / m.origSize) * 100).toFixed(1) + '%' : 'N/A';
+    console.log(`| ${i + 1} | ${m.rawBase} | ${formatMB(m.origSize)} | ${formatKB(m.prevSize)} | ${formatMB(m.sdSize)} | ${formatMB(m.hdSize)} | ${hdSav} | ${sdSav} |`);
+  });
+
+  const sum = (k) => manifest.reduce((a, b) => a + b[k], 0);
+  console.log(`\nTOTALS (${manifest.length} videos):`);
+  console.log(`  Old Videos: ${formatMB(sum('origSize'))}`);
+  console.log(`  Previews:   ${formatMB(sum('prevSize'))}`);
+  console.log(`  SD Set:     ${formatMB(sum('sdSize'))}`);
+  console.log(`  HD Set:     ${formatMB(sum('hdSize'))}`);
+  console.log(`  New Total (Prev + SD + HD + WebP Posters): ${formatMB(sum('prevSize') + sum('sdSize') + sum('hdSize') + sum('smSize') + sum('lgSize'))}`);
+  const maxHd = manifest.reduce((a, b) => (b.hdSize > a.hdSize ? b : a), manifest[0]);
+  console.log(`  Largest HD file: ${maxHd.rawBase}-hd.mp4 (${formatMB(maxHd.hdSize)})`);
+  const maxPrev = manifest.reduce((a, b) => (b.prevSize > a.prevSize ? b : a), manifest[0]);
+  console.log(`  Largest Preview file: ${maxPrev.rawBase}-prev.mp4 (${formatKB(maxPrev.prevSize)})`);
+}

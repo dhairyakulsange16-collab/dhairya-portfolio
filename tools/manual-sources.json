@@ -89,5 +89,21 @@
     "approved": true,
     "dateAdded": "2026-12-07",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "outdoor-shoot-nice-music",
+    "title": "Nice Music",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\Yash\\V9\\Nice Music.mp4",
+    "fileName": "Nice Music.mp4",
+    "destinationPreview": "/assets/outdoor-shoot/nice-music-prev.mp4",
+    "destinationSd": "/assets/outdoor-shoot/nice-music-sd.mp4",
+    "destinationHd": "/assets/outdoor-shoot/nice-music-hd.mp4",
+    "destinationPosterSm": "/assets/outdoor-shoot/nice-music-poster-sm.webp",
+    "destinationPosterLg": "/assets/outdoor-shoot/nice-music-poster-lg.webp",
+    "category": "Outdoor Shoots",
+    "displayCategory": "On-Location & Event Shoots",
+    "approved": true,
+    "dateAdded": "2026-12-07",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
