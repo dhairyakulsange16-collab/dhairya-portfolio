@@ -432,6 +432,32 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    "id": "outdoor-shoot-kate-gym",
+    "title": "Kate Gym",
+    "category": "Outdoor Shoots",
+    "folder": "Outdoor Shoot",
+    "folderSlug": "outdoor-shoot",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "videoPath": "/assets/outdoor-shoot/kate-gym.mp4",
+    "posterPath": "/assets/outdoor-shoot/kate-gym-poster.jpg",
+    "duration": "0:47",
+    "durationSec": 46.9,
+    "resolution": "1080x1920",
+    "sizeFormatted": "34.7 MB",
+    "driveFileId": "manual-local-kate-gym",
+    "driveFileName": "Kate GYM V1.mp4",
+    "tags": [
+      "Gym",
+      "Fitness",
+      "Outdoor",
+      "Edit",
+      "Vertical"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-12-07"
+  },
+  {
     "id": "outdoor-shoot-99-stores",
     "title": "99 Stores",
     "category": "Outdoor Shoots",

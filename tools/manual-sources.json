@@ -76,5 +76,18 @@
     "approved": true,
     "dateAdded": "2026-11-30",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "outdoor-shoot-kate-gym",
+    "title": "Kate Gym",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\gym edit 1\\v1\\Kate GYM V1.mp4",
+    "fileName": "Kate GYM V1.mp4",
+    "destinationVideo": "/assets/outdoor-shoot/kate-gym.mp4",
+    "destinationPoster": "/assets/outdoor-shoot/kate-gym-poster.jpg",
+    "category": "Outdoor Shoots",
+    "displayCategory": "On-Location & Event Shoots",
+    "approved": true,
+    "dateAdded": "2026-12-07",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
