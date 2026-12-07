@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Sparkles, Film, Video, Scissors } from "lucide-react";
 import { SOCIALS } from "@/data/socials";
 import { InstagramIcon, ThreadsIcon, XIcon, DiscordIcon, openDiscord } from "./SocialIcons";
+import { AvatarMedia } from "./AvatarMedia";
 import { safeTrack } from "@/lib/analytics";
 
 export function Hero() {
@@ -48,17 +49,7 @@ export function Hero() {
           
           {/* Circular Frame */}
           <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-accent/80 p-0.5 bg-[#020308] shadow-2xl shadow-accent/20">
-            <picture>
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcSet="/assets/brand/avatar-static.png"
-              />
-              <img
-                src="/assets/brand/avatar.gif"
-                alt="Dhairya - Video Editor & Cameraman"
-                className="w-full h-full object-cover rounded-full"
-              />
-            </picture>
+            <AvatarMedia priority />
           </div>
 
           {/* Status Badge Attached to Avatar */}

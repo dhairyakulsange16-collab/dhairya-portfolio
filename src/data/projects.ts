@@ -6,8 +6,14 @@ export interface Project {
   folderSlug: string;
   aspect: "9:16" | "16:9";
   orientation: string;
-  videoPath: string;
+  videoPath?: string;
   posterPath: string;
+  previewSrc?: string;
+  sdSrc?: string;
+  hdSrc?: string;
+  posterSm?: string;
+  posterLg?: string;
+  blurDataURL?: string;
   duration: string;
   durationSec: number;
   resolution: string;
@@ -57,8 +63,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-poster-lg.webp",
     "duration": "0:20",
     "durationSec": 20.1,
     "resolution": "1440x2560",
@@ -69,7 +74,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellers-ugc-sample-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoQABwAPtFWpkuoJKOhsAgBABoJaQABHoMGwDvdGTrNUAD+/hRj0tbcedOkBru8rs8DL4W49p53IjDPyguUrXm+AFPgHyZerfZkUhBpwT02HYzgQAA="
   },
   {
     "id": "ai-ugc-videos-isha-jewellery-bracelet-video-1-chf3-prob4",
@@ -79,10 +90,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "16:9",
     "orientation": "16:9 Horizontal",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-poster-lg.webp",
     "duration": "0:32",
-    "durationSec": 33.0,
+    "durationSec": 33,
     "resolution": "2560x1440",
     "sizeFormatted": "272.9 MB",
     "driveFileId": "1iROPIKmkCciKB83VvXSjiXVp_DW2_Uyh",
@@ -91,7 +101,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Horizontal",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellery-bracelet-video-1-chf3-prob4-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAkAAsBMJaQAAud/eHAAAP77gV/pWxCZgAAA"
   },
   {
     "id": "ai-ugc-videos-isha-jewellery-ai-video-11",
@@ -101,10 +117,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-poster-lg.webp",
     "duration": "0:14",
-    "durationSec": 14.0,
+    "durationSec": 14,
     "resolution": "1440x2560",
     "sizeFormatted": "39.4 MB",
     "driveFileId": "19G-RSshKCldJeVLWs3inAPSFvCgZ7DIu",
@@ -113,7 +128,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellery-ai-video-11-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAADQBACdASoQABwAPtFUo0uoJKMhsAgBABoJZgCdMoR3CSAKCsOrmyI8Uj6zeTidgAD9b8krXBNzVUbMtKWsWet63BCR6d3MRcb6PdsJ+YSKZGUv4M6R+awdbnzFfMpL2u2STHjRISxZc2Z8tBPC9JamOCBYA9S9bg0jId1DScnwPi/DHIanaoq9JCtMjXT0eSvpDdDvGNdBzFjk6Ae33Rbx1w/4d/ukkU55p1guPwUn/T1EraEe6ozIkalFNmy5fV5CPEatF9ZfiqrCQ0bBocnoLAD4vA3SH4cQSQROwMado6QA"
   },
   {
     "id": "ai-ugc-videos-isha-jewellery-ai-video-15",
@@ -123,8 +144,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-poster-lg.webp",
     "duration": "0:21",
     "durationSec": 21.7,
     "resolution": "1440x2560",
@@ -135,7 +155,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellery-ai-video-15-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBACdASoQABwAPtFWo0uoJKMhsAgBABoJaACdMoRwACbh4e0c33I3GGtATtAsgAD+owSN7fgfr0oe+QAxWXJfTY0wGRM/AjCBwIZrAqHo8xo4KNm42LeX14eS/3xL59bixXemwK4rPZINTnAQnww2FJZx/QRNtDPw4GrZNoU2zT3JZBcFHAeZq7rBDwAAAAA="
   },
   {
     "id": "ai-ugc-videos-isha-jewellery-ai-video-16",
@@ -145,8 +171,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-poster-lg.webp",
     "duration": "0:20",
     "durationSec": 20.1,
     "resolution": "1440x2560",
@@ -157,7 +182,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellery-ai-video-16-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACwBACdASoQABwAPtFUpEuoJKOhsAgBABoJQBOmUAS04jNlTKvX2di5UzoTT4wAAM38M1Jsm9r9qu129vOVvL/1xVpOFL5LSFaBJH/WxTiqCXcK38hU2T2Rlj9kIztLXleGnkJxX+zG0c87zK7QBMJBvY0wvEO+FJnE8KE98MwJbZPlOUlo11J4htDPLipN3xnirE2gfpM7UTzoJ2Il99ayj8zFhhfu7MPRpCywOAAAAA=="
   },
   {
     "id": "ai-ugc-videos-isha-jewellery-exhibhtion-v4",
@@ -167,8 +198,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-poster-lg.webp",
     "duration": "0:16",
     "durationSec": 16.7,
     "resolution": "1440x2560",
@@ -179,7 +209,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellery-exhibhtion-v4-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoQABwAPtFUo0uoJKMhsAgBABoJYgC7MoBOACZV4i4Chk449rZzGAD+6zJ2lA/MugqnS2ooTW4HSZNMY0+MyVhjfYc4b5GMj53HmAkKEeVZakYItedbb+Z+86Ubu9kOBBQziigAz2v83h7YU/HLNEtaZ0d56ZBtY0vXD3oUi67thauZi7hbb89ByGuRS9GqeBKQbvf/qjPsgAAA"
   },
   {
     "id": "ai-ugc-videos-isha-jewellery-ugc-video-3",
@@ -189,10 +225,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "ai-ugc-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3.mp4",
-    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-poster.jpg",
+    "posterPath": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-poster-lg.webp",
     "duration": "0:25",
-    "durationSec": 25.0,
+    "durationSec": 25,
     "resolution": "1440x2560",
     "sizeFormatted": "81.1 MB",
     "driveFileId": "106CWgjpuztbMLusmedp_5rxw0AVqs-k1",
@@ -201,7 +236,13 @@ export const PROJECTS: Project[] = [
       "AI UGC Videos",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-prev.mp4",
+    "sdSrc": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-sd.mp4",
+    "hdSrc": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-hd.mp4",
+    "posterSm": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-poster-sm.webp",
+    "posterLg": "/assets/ai-ugc-videos/isha-jewellery-ugc-video-3-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBACdASoQABwAPtFUo0uoJKMhsAgBABoJYwCdMoAlrRjzVs/D14PozW8Q/+PAAP7sRYXE42CyKjXzhd+z9R2klAc3aiPPesDKNDX6uB9RUP53CaGoMqRQr3vNJQ/PO9vgGr+Mdbf2fMHHuhNNTEUGfeU0keUMWOV4Lbif9x/9Wa3DR24W8sF/pM1PVa/7c1kdatDTPmJLVOM+kqDOYefryKuVNR6PfuyR6UhpAAA="
   },
   {
     "id": "animations-albo-app-video",
@@ -211,10 +252,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "animations",
     "aspect": "16:9",
     "orientation": "16:9 Horizontal",
-    "videoPath": "/assets/animations/albo-app-video.mp4",
-    "posterPath": "/assets/animations/albo-app-video-poster.jpg",
+    "posterPath": "/assets/animations/albo-app-video-poster-lg.webp",
     "duration": "2:26",
-    "durationSec": 146.0,
+    "durationSec": 146,
     "resolution": "3840x2160",
     "sizeFormatted": "284.7 MB",
     "driveFileId": "11JkM6PGn-smzLkGh-sHGPPA2vBxA39iU",
@@ -223,7 +263,13 @@ export const PROJECTS: Project[] = [
       "Animations & Motion",
       "Horizontal",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/animations/albo-app-video-prev.mp4",
+    "sdSrc": "/assets/animations/albo-app-video-sd.mp4",
+    "hdSrc": "/assets/animations/albo-app-video-hd.mp4",
+    "posterSm": "/assets/animations/albo-app-video-poster-sm.webp",
+    "posterLg": "/assets/animations/albo-app-video-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkAAsBMJZQCdAEPABWy1gD++hjKsa+8c151hASZIGUaWpVDwcWjGZeOdAAA"
   },
   {
     "id": "animations-salonsteps-smart-billing",
@@ -233,8 +279,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "animations",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/animations/salonsteps-smart-billing.mp4",
-    "posterPath": "/assets/animations/salonsteps-smart-billing-poster.jpg",
+    "posterPath": "/assets/animations/salonsteps-smart-billing-poster-lg.webp",
     "duration": "0:16",
     "durationSec": 16.4,
     "resolution": "1440x2560",
@@ -245,7 +290,13 @@ export const PROJECTS: Project[] = [
       "Animations & Motion",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/animations/salonsteps-smart-billing-prev.mp4",
+    "sdSrc": "/assets/animations/salonsteps-smart-billing-sd.mp4",
+    "hdSrc": "/assets/animations/salonsteps-smart-billing-hd.mp4",
+    "posterSm": "/assets/animations/salonsteps-smart-billing-poster-sm.webp",
+    "posterLg": "/assets/animations/salonsteps-smart-billing-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJQBOmUAnANqGhsqc9KImF/LLDfYtjVLgAAP4CvVMXptxXBB1gonQ/cmNXLMZ3Ov822G1vDcnO1Pdun4DDitswQJb24WxjPZ8A3YzobnmUi1Hmf5sTxmzAXCm3lo8N2961J4BaDJ0ADAchri+C+tcO3JU+E63bML3YZ4v08Oo8LUZoyfC/UJ9HyqNJmBX7kxGqeAWOqnXAkMEBkpQAAA=="
   },
   {
     "id": "animations-smarter-appointment-management2",
@@ -255,8 +306,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "animations",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/animations/smarter-appointment-management2.mp4",
-    "posterPath": "/assets/animations/smarter-appointment-management2-poster.jpg",
+    "posterPath": "/assets/animations/smarter-appointment-management2-poster-lg.webp",
     "duration": "0:30",
     "durationSec": 30.2,
     "resolution": "1440x2560",
@@ -267,7 +317,13 @@ export const PROJECTS: Project[] = [
       "Animations & Motion",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/animations/smarter-appointment-management2-prev.mp4",
+    "sdSrc": "/assets/animations/smarter-appointment-management2-sd.mp4",
+    "hdSrc": "/assets/animations/smarter-appointment-management2-hd.mp4",
+    "posterSm": "/assets/animations/smarter-appointment-management2-poster-sm.webp",
+    "posterLg": "/assets/animations/smarter-appointment-management2-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJaACdMoR3A8AgwHXYLFGilxDLn4B6zQAtlAAA/rX3YnnESsFohhxfOkPOddAbWpS2QbcFtIRbe5VBHeaOWurNMGuiDXaV6c65ru0NsvkyPYzQSmmgaH5Gd3UsR0XToZb43NYvc1voWhWwLSFCHdkquJ7uYqDah2ZB4ejaTuGyOgsfFcJpt68RcZXy0At/S4+MYlZIyXfCodF/8mXuuktg7LQj/VEsh35AAAAA"
   },
   {
     "id": "gaming-content-steal-an-egg-admin-abuse-eggs",
@@ -277,8 +333,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs.mp4",
-    "posterPath": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster.jpg",
+    "posterPath": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster-lg.webp",
     "duration": "1:08",
     "durationSec": 67.9,
     "resolution": "720x1280",
@@ -292,7 +347,13 @@ export const PROJECTS: Project[] = [
       "Edit"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-11-30"
+    "dateAdded": "2026-11-30",
+    "previewSrc": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-prev.mp4",
+    "sdSrc": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-sd.mp4",
+    "hdSrc": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-hd.mp4",
+    "posterSm": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJbACdMoR3EGQHYCuSkYxHazYDPkr1Z56AAP7okZ5cmWIHd6ODY2Fr8OO6h3HYmbPasCKyW245Wf3ixk/74CI72Z7lUWVBwooU1LO7Ow6pP4H8oLSw9WdLLy2v1slASC0k2u96DJmz23yyMz8m1c1VaGoiyi5wWYnoWhWefdAAe6jUSGyIosdC2/T62/VQzHiWXgmuPjYxYdgEBbqkxixcohrZtBgA"
   },
   {
     "id": "gaming-content-corridor-2-scariest-anomalies",
@@ -302,8 +363,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/gaming-content/corridor-2-scariest-anomalies.mp4",
-    "posterPath": "/assets/gaming-content/corridor-2-scariest-anomalies-poster.jpg",
+    "posterPath": "/assets/gaming-content/corridor-2-scariest-anomalies-poster-lg.webp",
     "duration": "1:11",
     "durationSec": 71.2,
     "resolution": "720x1280",
@@ -317,7 +377,13 @@ export const PROJECTS: Project[] = [
       "Edit"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-11-30"
+    "dateAdded": "2026-11-30",
+    "previewSrc": "/assets/gaming-content/corridor-2-scariest-anomalies-prev.mp4",
+    "sdSrc": "/assets/gaming-content/corridor-2-scariest-anomalies-sd.mp4",
+    "hdSrc": "/assets/gaming-content/corridor-2-scariest-anomalies-hd.mp4",
+    "posterSm": "/assets/gaming-content/corridor-2-scariest-anomalies-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/corridor-2-scariest-anomalies-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoQABwAPtFYpEwoJSOiMAgBABoJZQDLLGMMc3QBV4USI3SBuAAA/mmlWfHBF0xLDnuLi5VjZt5e5hPrlbvnMUofFKEOP4pRvQ0FpXxDeQlLPMNkyFdmIYJyiCooArwZ1TWOF3iSGX4eAFGuh9ybHQE86xbgavQsgNt2NuhLBWCcbQzUigAAAA=="
   },
   {
     "id": "gaming-content-mental-hospital",
@@ -327,8 +393,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/gaming-content/mental-hospital.mp4",
-    "posterPath": "/assets/gaming-content/mental-hospital-poster.jpg",
+    "posterPath": "/assets/gaming-content/mental-hospital-poster-lg.webp",
     "duration": "0:26",
     "durationSec": 25.9,
     "resolution": "1080x1920",
@@ -341,7 +406,13 @@ export const PROJECTS: Project[] = [
       "Vertical"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-11-30"
+    "dateAdded": "2026-11-30",
+    "previewSrc": "/assets/gaming-content/mental-hospital-prev.mp4",
+    "sdSrc": "/assets/gaming-content/mental-hospital-sd.mp4",
+    "hdSrc": "/assets/gaming-content/mental-hospital-hd.mp4",
+    "posterSm": "/assets/gaming-content/mental-hospital-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/mental-hospital-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAAAwBQCdASoQABwAPtE4sFMoIiWjmAEAGglsACPAN5AK8D2zIHkXPnRnkjZ1C6AZfW/hsgD+9W2btKFCWLoSqsODCNtnICnLB/5C7ui/PyUuymPlSfnR+vhrhZOVQb/0uptT7T3DsgNRfK46trYE68WUUJnBwTAZVaKQvxS+c7mWS4xYOK3X25n4XXzt2XtCCXKH9cy2hxKRvMVrfC6cPyyzYvNfsEMtJB6hN8TAkN+LBlfO3FENaiuJLy8EOrf5HWk99RQyI6QY++V5vByp6SetUHCdQeNmnK09nY/s/818/w3e9O9yh8980bDNgJ9hu1q0GMh78Z+7bWG39RYAAA=="
   },
   {
     "id": "gaming-content-copy-of-memeso",
@@ -351,8 +422,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "16:9",
     "orientation": "16:9 Horizontal",
-    "videoPath": "/assets/gaming-content/copy-of-memeso.mp4",
-    "posterPath": "/assets/gaming-content/copy-of-memeso-poster.jpg",
+    "posterPath": "/assets/gaming-content/copy-of-memeso-poster-lg.webp",
     "duration": "0:34",
     "durationSec": 34.4,
     "resolution": "1920x1080",
@@ -363,7 +433,13 @@ export const PROJECTS: Project[] = [
       "Gaming Content",
       "Horizontal",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/gaming-content/copy-of-memeso-prev.mp4",
+    "sdSrc": "/assets/gaming-content/copy-of-memeso-sd.mp4",
+    "hdSrc": "/assets/gaming-content/copy-of-memeso-hd.mp4",
+    "posterSm": "/assets/gaming-content/copy-of-memeso-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/copy-of-memeso-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkAAsBMJYwCdAEQW2MIROAA/vnKbDih/nzNUqZwngMA5kPMUQsplSOdI8QVMMLlbEM1utbMZ1RF0Ix4KgPKdMH+BwW7/h+uAAAA"
   },
   {
     "id": "gaming-content-dattrax-1",
@@ -373,8 +449,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "16:9",
     "orientation": "16:9 Horizontal",
-    "videoPath": "/assets/gaming-content/dattrax-1.mp4",
-    "posterPath": "/assets/gaming-content/dattrax-1-poster.jpg",
+    "posterPath": "/assets/gaming-content/dattrax-1-poster-lg.webp",
     "duration": "0:23",
     "durationSec": 23.9,
     "resolution": "1920x1080",
@@ -385,7 +460,13 @@ export const PROJECTS: Project[] = [
       "Gaming Content",
       "Horizontal",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/gaming-content/dattrax-1-prev.mp4",
+    "sdSrc": "/assets/gaming-content/dattrax-1-sd.mp4",
+    "hdSrc": "/assets/gaming-content/dattrax-1-hd.mp4",
+    "posterSm": "/assets/gaming-content/dattrax-1-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/dattrax-1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAkAAsBMJYgCdH8EwAAo7sFb4hQAAP7R9J6Ga0koTqXA18LiPMLcCEm030O5nHscyHxpHKr1SeITPjCCIwYk8fKL7fft1tqdMfyZvb0hi7hjF58wyYRo2HMKSxdWv4O5aj+AAAA="
   },
   {
     "id": "gaming-content-find-a-needle-short",
@@ -395,8 +476,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/gaming-content/find-a-needle-short.mp4",
-    "posterPath": "/assets/gaming-content/find-a-needle-short-poster.jpg",
+    "posterPath": "/assets/gaming-content/find-a-needle-short-poster-lg.webp",
     "duration": "1:01",
     "durationSec": 61.4,
     "resolution": "1080x1920",
@@ -407,7 +487,13 @@ export const PROJECTS: Project[] = [
       "Gaming Content",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/gaming-content/find-a-needle-short-prev.mp4",
+    "sdSrc": "/assets/gaming-content/find-a-needle-short-sd.mp4",
+    "hdSrc": "/assets/gaming-content/find-a-needle-short-hd.mp4",
+    "posterSm": "/assets/gaming-content/find-a-needle-short-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/find-a-needle-short-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJagCsAy67mwvTvAD777IltzqzHQAA/vD3uchcz8Ef30/X59flV081VLd3VagV46mhnHzjoJA3ysQW+OEM6peEJMEmSm1Ui7F+yV0yNfLSJ5PwoLdNSRYtSkr1uifNL97HivKb1JtpgOvNvA8LhZwUBqFoN42n414/JL4kWHkIXkg+fyJW/wQ0brLgXO/t3/gimOAoiq2PrP31NFlBJau1GvlMpngdupQAAA=="
   },
   {
     "id": "gaming-content-s1",
@@ -417,8 +503,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "gaming-content",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/gaming-content/s1.mp4",
-    "posterPath": "/assets/gaming-content/s1-poster.jpg",
+    "posterPath": "/assets/gaming-content/s1-poster-lg.webp",
     "duration": "0:23",
     "durationSec": 23.5,
     "resolution": "1080x1920",
@@ -429,7 +514,13 @@ export const PROJECTS: Project[] = [
       "Gaming Content",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/gaming-content/s1-prev.mp4",
+    "sdSrc": "/assets/gaming-content/s1-sd.mp4",
+    "hdSrc": "/assets/gaming-content/s1-hd.mp4",
+    "posterSm": "/assets/gaming-content/s1-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/s1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASoQABwAPtFUo0uoJKMhsAgBABoJZgCdMoBnArQUAHvbQd5rcVBNs0M7sHF9M0UAAP7pqBdNImwkxy8HGgGfhKwPpko+p25GbIYcrqreLHDDrbEso7S0Pma6IVMrM6hx4yPeIuQfdzBulZiORQOPSgPL/ZYh+yu1jQrTVXyBSMel22HZHeu54zZ9Z2uDW+hS+ulLb0JGjvve7HAtziV8f3Rs4lw/Fk/+4v+HSy6QuckO+ID4/AX/QdSrpe1jYgPg8X4ipRm2b3V2z8q3DAA="
   },
   {
     "id": "outdoor-shoot-kate-gym",
@@ -439,8 +530,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/kate-gym.mp4",
-    "posterPath": "/assets/outdoor-shoot/kate-gym-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/kate-gym-poster-lg.webp",
     "duration": "0:47",
     "durationSec": 46.9,
     "resolution": "1080x1920",
@@ -455,7 +545,13 @@ export const PROJECTS: Project[] = [
       "Vertical"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-12-07"
+    "dateAdded": "2026-12-07",
+    "previewSrc": "/assets/outdoor-shoot/kate-gym-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/kate-gym-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/kate-gym-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/kate-gym-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/kate-gym-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJYwDDNYx27OzUaxgajT8nyWXEmeQA/u7B93kkCFrhu2VF44OyRtZzUDZjMUhMN68MMLUHfFQJDo0iuS2XAIaITtB27M9PPxLmCqW8/mXUbwSZCRYfdmaPejom+4Vb6OvjfOXRI/+3GY3XoAa64CnevAbUxdZqT5LrXnm77CN8HMdGdg742Czd/baahrc5iE/AGFivNimTTbNRZ7h5gAAA"
   },
   {
     "id": "outdoor-shoot-99-stores",
@@ -465,8 +561,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/99-stores.mp4",
-    "posterPath": "/assets/outdoor-shoot/99-stores-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/99-stores-poster-lg.webp",
     "duration": "0:43",
     "durationSec": 43.8,
     "resolution": "1440x2560",
@@ -477,7 +572,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/99-stores-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/99-stores-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/99-stores-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/99-stores-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/99-stores-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJbACdMoMlksAnNgrqEaOvQAQ5cXAA4VkWviSEPJqtZ98x3F2eFL6jt8peP1M5svBDf+3RWTM/XZSrLuhjh9gUpa7djmQDiMJ5bUWDqG/HHu4Wvt9Eg8YSDZYl93nTEyTGwb9e9mcTLs9ipxnTCM42G+hOEztDJc7L8AZzkV/x3ss9tNig4XrLtDD+bIwE/Iyr6Z3I90q6cWruwBloD5PofsoCmriSPSCBjZaWzGiSgRJIgBaTwvuiBWAvGsFczeAAAA=="
   },
   {
     "id": "outdoor-shoot-final-bgauss-motors-ev-scooter",
@@ -487,8 +588,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter.mp4",
-    "posterPath": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-poster-lg.webp",
     "duration": "1:20",
     "durationSec": 80.4,
     "resolution": "1440x2560",
@@ -499,7 +599,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/final-bgauss-motors-ev-scooter-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAADwBACdASoQABwAPtFUpEuoJKOhsAgBABoJYgCdEfti2Hls78I4BKRN/gcTEVZarmQA+p76QwxUgXHDBPGBSFLZNcCUWL4qugtKOnRzt2wEWmzivR7ZcVeAXc54Tz2TJF/oDLxc/Dv2AwRv7FwQ9b181SDfntKqGkrZbOIB3KI8LlF9aAwnGZeDkP1WJxJtFcjCz1kkzXKVoreeroMANfZiVJDlW5gLf5k6ePwZOUEcD9fPhdMQZTZA/Lbe9uqFIWM0LU54nZJhMQmaTpkL6L1W8AA="
   },
   {
     "id": "outdoor-shoot-gandhibuilder-3-draft",
@@ -509,8 +615,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "16:9",
     "orientation": "16:9 Horizontal",
-    "videoPath": "/assets/outdoor-shoot/gandhibuilder-3-draft.mp4",
-    "posterPath": "/assets/outdoor-shoot/gandhibuilder-3-draft-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/gandhibuilder-3-draft-poster-lg.webp",
     "duration": "2:40",
     "durationSec": 160.8,
     "resolution": "1920x1080",
@@ -521,7 +626,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Horizontal",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/gandhibuilder-3-draft-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/gandhibuilder-3-draft-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/gandhibuilder-3-draft-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/gandhibuilder-3-draft-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/gandhibuilder-3-draft-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAkAAsBMJZACdADME3c3R2mAAPR2Ub4/CUy5jKpjCbMq7pFROeumlMwx2n/m+wP3erwH1jnOTe393JmJFRYpJlbi7rJjBrjkgQRmHvlaHx/KZHAAAA=="
   },
   {
     "id": "outdoor-shoot-hari-om-granite-world",
@@ -531,8 +642,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/hari-om-granite-world.mp4",
-    "posterPath": "/assets/outdoor-shoot/hari-om-granite-world-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/hari-om-granite-world-poster-lg.webp",
     "duration": "1:03",
     "durationSec": 63.2,
     "resolution": "1440x2560",
@@ -543,7 +653,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/hari-om-granite-world-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/hari-om-granite-world-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/hari-om-granite-world-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/hari-om-granite-world-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/hari-om-granite-world-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBACdASoQABwAPtFWo0uoJKMhsAgBABoJYwC06dwLf57aCueYGxh1E8oXnd6yQAD+qcQuE75kOHFCQVZIHlc6uQtBP0FMSWCcvp1vCEI0vTkVKA4NUlLoAzIzaTaFdsHhx8U5A+T6qJ74ooDNKbkuIS/84I+AUGigeRaLdsAi8Exsd9KCLIIDdUrpvel10sV1/i3ltM9roXkWmp2zUj7iWmQ8tCD17G+HEPXOM/XK2HoojmmOij0rAqcb9eASxgAAAA=="
   },
   {
     "id": "outdoor-shoot-hongkong-16sept3",
@@ -553,8 +669,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/hongkong-16sept3.mp4",
-    "posterPath": "/assets/outdoor-shoot/hongkong-16sept3-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/hongkong-16sept3-poster-lg.webp",
     "duration": "0:28",
     "durationSec": 28.9,
     "resolution": "1440x2560",
@@ -565,7 +680,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/hongkong-16sept3-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/hongkong-16sept3-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/hongkong-16sept3-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/hongkong-16sept3-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/hongkong-16sept3-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACwBACdASoQABwAPtE4sFMoIiWjmAEAGglAFp3WAtwRfCTY5RxkJC3+BpXUPMyoAP7zOcYwy3qIj7uL2u9vUc57IQ1pG2kCb1j5Gga+R0V5LJTxJILm8f4k9+EZ07VxaPJM/FgGXx9/nnRqivx2l6BKNIix2LU5jydJq/k2yjpsFCzLlxZCckFAtO6sJmr4/3RjnLCcHUJ37ogLuJOmpKB6BUNSFUqtLNOQXh97C2d4itXluu7FB5qFhmAyrHMgHuCNyQA5TF3uUkjiKSaj6BFOeAAAAA=="
   },
   {
     "id": "outdoor-shoot-hongkong-17sept",
@@ -575,8 +696,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/hongkong-17sept.mp4",
-    "posterPath": "/assets/outdoor-shoot/hongkong-17sept-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/hongkong-17sept-poster-lg.webp",
     "duration": "1:13",
     "durationSec": 73.4,
     "resolution": "1440x2560",
@@ -587,7 +707,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/hongkong-17sept-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/hongkong-17sept-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/hongkong-17sept-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/hongkong-17sept-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/hongkong-17sept-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJYgC/OywTmwSn1pCQM2eHHaIyDgAA/tH+45xltG30gyYZJee2SMW9FvFv3kF0+quTl6sn6KMZLnRmc7ok+WjPDeQDbHJxik6XYFKQa6DF1HXQf8PwUhWt8U0xgbF11KfnO8+9dwcPKZ21Ggvurke2wlplBdYzLiUl506JesOdoTcfRx8HW7DyAh1cL5WW960HyClbSDkiQpJIl4/70oKNv475a0wNPWMtvPrsPALuirFiDK6kQu3ZbSuG/5v7Mld7PuLCifnraMrYmXN39lWYUOgAAA=="
   },
   {
     "id": "outdoor-shoot-hongkong-18sept",
@@ -597,8 +723,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/hongkong-18sept.mp4",
-    "posterPath": "/assets/outdoor-shoot/hongkong-18sept-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/hongkong-18sept-poster-lg.webp",
     "duration": "1:43",
     "durationSec": 103.3,
     "resolution": "1440x2560",
@@ -609,7 +734,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/hongkong-18sept-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/hongkong-18sept-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/hongkong-18sept-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/hongkong-18sept-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/hongkong-18sept-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBACdASoQABwAPtFUo0uoJKMhsAgBABoJbACdBagR/4t9hp9TFrD4VxMKryYAAP7zzZTBdXSMS5nD4fCN0bQvExSymWHUp1FWtZ3FTedZWkXgIylJAB/EZ/Ue51dyfM8Q9oX0n0pe705UX1nVWkUR48Ah/s8Xg+sR+A6Uk0mZsTCvIPJ7v5aR1DEhE/H2MU1bEVyfweBE0tkYRSFf+/HunYRg/8cuOH8qk8A3qVUVQ88zvQQf2IzPcv+jlM9zYGjbJpoAAAA="
   },
   {
     "id": "outdoor-shoot-hongkong-18sept-2",
@@ -619,8 +750,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/hongkong-18sept-2.mp4",
-    "posterPath": "/assets/outdoor-shoot/hongkong-18sept-2-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/hongkong-18sept-2-poster-lg.webp",
     "duration": "0:27",
     "durationSec": 27.9,
     "resolution": "1440x2560",
@@ -631,7 +761,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/hongkong-18sept-2-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/hongkong-18sept-2-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/hongkong-18sept-2-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/hongkong-18sept-2-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/hongkong-18sept-2-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAADQBACdASoQABwAPtFUo0uoJKMhsAgBABoJbACdMoMlj+gazQ64OU/jVhNSJIWx0AD+ETG9uQ6tw3jQ3zAMbS1II1qUgysk2ghjQO52Won423W1pYBV3H37WJkSQFgbMcnhMGTM5aR+NNBuLfp7eoUycVS8vSsKReRgW/MVEM53zW0FNMiwRq6IL+jUKdOSW30Q23N3uMD/aOOqHVfNA6Qi61y4aAsglYuWuqX/mAJ4mLcmNrHp9YXr8Q6pYq+Si32/I1D4Or4wY7FmDc5phaRhN1YdPo401I6tFlQXBcVQsAAA"
   },
   {
     "id": "outdoor-shoot-jgt-dubai-v11-1",
@@ -641,8 +777,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/jgt-dubai-v11-1.mp4",
-    "posterPath": "/assets/outdoor-shoot/jgt-dubai-v11-1-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/jgt-dubai-v11-1-poster-lg.webp",
     "duration": "0:48",
     "durationSec": 48.2,
     "resolution": "1080x1920",
@@ -653,7 +788,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/jgt-dubai-v11-1-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/jgt-dubai-v11-1-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/jgt-dubai-v11-1-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/jgt-dubai-v11-1-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/jgt-dubai-v11-1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoQABwAPtFUo0uoJKMhsAgBABoJQApgANtP5I5SvarkvLAA/tmdSpwDrZAq1L2dAmfnDNy1jUHLkScU6izaDLxkmMZfpp6pYd5UAEJ8eMqOAH5ObiaqTSbTdbV8yrLzMBZB65PNSX46lHZ6LRtCltIoNpcOwhystH2zhARUAAA="
   },
   {
     "id": "outdoor-shoot-ladies-showroom-job-vacancy",
@@ -663,8 +804,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/ladies-showroom-job-vacancy.mp4",
-    "posterPath": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-poster-lg.webp",
     "duration": "0:38",
     "durationSec": 38.7,
     "resolution": "1080x1920",
@@ -675,7 +815,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/ladies-showroom-job-vacancy-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADQBACdASoQABwAPtFUo0uoJKMhsAgBABoJYwCsMoBOAbRMwyUD+/vplH8PXlcnAAD+yo6xnr7Vna7CCpi+pjXKQzQRUtEGYthytSQ4CYz62c3GPq/IOkJaV8TaP0LfhipYfWtG0tQH2bX95vtxoRpx0LUfmX2OU6v+ksq1Gr0Zbj+b8+OcnvCsx7ALc5u8Hxj9ogxXyCZdBu1iNjo0RpLFyPunAOVW6lcY2WvxY//5Mh0eeNyLJGuxMJXzjrDP6so408rwCzWlqW/lK5lBs46jxCwW/fmhGkAAAA=="
   },
   {
     "id": "outdoor-shoot-reackon-video",
@@ -685,8 +831,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/reackon-video.mp4",
-    "posterPath": "/assets/outdoor-shoot/reackon-video-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/reackon-video-poster-lg.webp",
     "duration": "0:37",
     "durationSec": 37.7,
     "resolution": "1080x1920",
@@ -697,7 +842,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/reackon-video-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/reackon-video-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/reackon-video-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/reackon-video-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/reackon-video-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwAwCdASoQABwAPtFUo0uoJKMhsAgBABoJYwCdACHZE250GHDcqFqgAP7nNTyI5lYCAc1/zjIhfSTdaTpkvraKWCjG8a++jzM/H4Ux8GlpMJ4oPOkojjtXJgWN1jp3fpTFznUMpcO5Q2dWm56yBxrt4ifaGyZALqwn/hJri5Nib8S2yE5cpEcOHagZjNqbS/0uSXDijrXVxmfIRxbeN+uqW6AAAA=="
   },
   {
     "id": "outdoor-shoot-sai-madhav",
@@ -707,8 +858,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/sai-madhav.mp4",
-    "posterPath": "/assets/outdoor-shoot/sai-madhav-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/sai-madhav-poster-lg.webp",
     "duration": "0:51",
     "durationSec": 51.6,
     "resolution": "1080x1920",
@@ -719,7 +869,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/sai-madhav-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/sai-madhav-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/sai-madhav-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/sai-madhav-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/sai-madhav-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABQBACdASoQABwAPtFUo0uoJKMhsAgBABoJQBUesX/VjTkAngQbigUkglwAAP7thgMnIGsph2R1ZaGH7nIso8Q62rt7RNt4TqTuz9QXWu73CC5FDBi8qK1baXdXXhLHaUB08exXeNoy49ITr/LqTMuf0EbqE5zSHTtEFZ7Rq+qBu6yEuPUCV/QtfaLzpUZTQaxSAup/kXaP4vrxSyiasMa4/H8ZZBr5rHDnb1KyNS1CJD6RT3p/jRn52e8eWe6LXmsgYv4b4SuaX8cOE5IqTfXcsOzeBDDBJ/U4FLagAAA="
   },
   {
     "id": "outdoor-shoot-tariq-riaz-testimonial",
@@ -729,8 +885,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "outdoor-shoot",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/outdoor-shoot/tariq-riaz-testimonial.mp4",
-    "posterPath": "/assets/outdoor-shoot/tariq-riaz-testimonial-poster.jpg",
+    "posterPath": "/assets/outdoor-shoot/tariq-riaz-testimonial-poster-lg.webp",
     "duration": "1:01",
     "durationSec": 61.3,
     "resolution": "1440x2560",
@@ -741,7 +896,13 @@ export const PROJECTS: Project[] = [
       "Outdoor Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/outdoor-shoot/tariq-riaz-testimonial-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/tariq-riaz-testimonial-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/tariq-riaz-testimonial-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/tariq-riaz-testimonial-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/tariq-riaz-testimonial-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJYgCdMoGv/i1yFYkqettfme3j0EAA3/Js9CsUWwJCo6A90pdIAd1GhQzhW0UxsvnwBopEY1EKJdm9IbNFKy3X4DMWxFPrL5bclemBgVRiz3LeB/eKa+7m+hXgspSy8J0m7Cp9vHcdvf5SNry+3ZGG9ZLLr4pR28v/EvzxJgL1s6YmSDDTjS8iaMZ16NZpv573lHYWjsHSklt4Uevxd9hdiGbiVSWUEui/4szXAAA="
   },
   {
     "id": "commercial-shoots-ash-frames",
@@ -751,8 +912,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "commercial-shoots",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/commercial-shoots/ash-frames.mp4",
-    "posterPath": "/assets/commercial-shoots/ash-frames-poster.jpg",
+    "posterPath": "/assets/commercial-shoots/ash-frames-poster-lg.webp",
     "duration": "0:28",
     "durationSec": 28.2,
     "resolution": "1080x1920",
@@ -766,7 +926,13 @@ export const PROJECTS: Project[] = [
       "Vertical"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-11-26"
+    "dateAdded": "2026-11-26",
+    "previewSrc": "/assets/commercial-shoots/ash-frames-prev.mp4",
+    "sdSrc": "/assets/commercial-shoots/ash-frames-sd.mp4",
+    "hdSrc": "/assets/commercial-shoots/ash-frames-hd.mp4",
+    "posterSm": "/assets/commercial-shoots/ash-frames-poster-sm.webp",
+    "posterLg": "/assets/commercial-shoots/ash-frames-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJYwCdIF5J/gIbKWOUmbG+ketqcbAA/tCnFIMtt30zqlXZJs1JBedWZdv5fa1KIqvk8cGHfyPi3+QBqGU7VUwJnFNaCrQv8uoOWGg9N/INmEBY6bZpP2/5N4KbgTquecaFW0BU6OqsP8fs+LgHTU5/06i1jcGf4IUUQMuHuXpkbuzI0CzUk12wAAA="
   },
   {
     "id": "commercial-shoots-tacobell-2",
@@ -776,8 +942,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "commercial-shoots",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/commercial-shoots/tacobell-2.mp4",
-    "posterPath": "/assets/commercial-shoots/tacobell-2-poster.jpg",
+    "posterPath": "/assets/commercial-shoots/tacobell-2-poster-lg.webp",
     "duration": "0:47",
     "durationSec": 47.7,
     "resolution": "1080x1920",
@@ -788,7 +953,13 @@ export const PROJECTS: Project[] = [
       "Commercial Shoots",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/commercial-shoots/tacobell-2-prev.mp4",
+    "sdSrc": "/assets/commercial-shoots/tacobell-2-sd.mp4",
+    "hdSrc": "/assets/commercial-shoots/tacobell-2-hd.mp4",
+    "posterSm": "/assets/commercial-shoots/tacobell-2-poster-sm.webp",
+    "posterLg": "/assets/commercial-shoots/tacobell-2-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoQABwAPtFUo0uoJKMhsAgBABoJYgCdMoR3AkgPdKapLzbeTevWqI4j7kvbAACpbfzcCLo+Txs/qPmjxvMMZIOgwLucLhkhCEyLaHK1m9CLTCerw13Z5ToHOAtJ3K5Kd4JVr9fSfg60W353fqzdgo/mulJm4NMT2xEsVPWdg4S7uPIkzGpP+EVTIJRlwTZB+INblotXLy4ib+E7PNlcJabIcpDfAUPLbVHy/cQNbIDa9aFIlMhEYSDdBbcf/LioAAA="
   },
   {
     "id": "talking-head-videos-nishant-reel",
@@ -798,10 +969,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/nishant-reel.mp4",
-    "posterPath": "/assets/talking-head-videos/nishant-reel-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/nishant-reel-poster-lg.webp",
     "duration": "0:12",
-    "durationSec": 12.0,
+    "durationSec": 12,
     "resolution": "1080x1920",
     "sizeFormatted": "7.7 MB",
     "driveFileId": "manual-local-nishant-reel",
@@ -813,7 +983,13 @@ export const PROJECTS: Project[] = [
       "Vertical"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-11-26"
+    "dateAdded": "2026-11-26",
+    "previewSrc": "/assets/talking-head-videos/nishant-reel-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/nishant-reel-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/nishant-reel-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/nishant-reel-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/nishant-reel-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACwBACdASoQABwAPtFUo0uoJKMhsAgBABoJZQDDNYvM5xPhPyw2pKIlAtcuU9AAAP7vnnfZslP8kiuwlvYZL8iIVuyRLAOzeBc4ati9vUvSj7PTMYFc3q7PyP0bPLU9u3zC+NH6LaT66TfD0xr8XkSh/J/yw9w9PCHgcbjNzNP1ITdHwfv6EftwLX+RgsczYfmnl1yE8l/pQFr/qZApbne59EJ2I9UZzVf/jJ04mOv4ng9462/Y8nr4rZApH7hCzSYv7u86j3nyjiVypLyvuJMgWIAAAA=="
   },
   {
     "id": "talking-head-videos-roast-edit",
@@ -823,8 +999,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/roast-edit.mp4",
-    "posterPath": "/assets/talking-head-videos/roast-edit-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/roast-edit-poster-lg.webp",
     "duration": "0:17",
     "durationSec": 17.1,
     "resolution": "1080x1920",
@@ -839,7 +1014,13 @@ export const PROJECTS: Project[] = [
       "Vertical"
     ],
     "source": "manual-local",
-    "dateAdded": "2026-11-30"
+    "dateAdded": "2026-11-30",
+    "previewSrc": "/assets/talking-head-videos/roast-edit-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/roast-edit-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/roast-edit-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/roast-edit-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/roast-edit-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBACdASoQABwAPtFWpEuoJKOhsAgBABoJZgCzoE3J/i2WXb0vTsn/MYiWtywAAP7pWpk4Wc3SdYJP0wLpf5Ac29E2i4p2h9Cfw/DzWQYIaRO2knRkNshKLZeYg2saZBRojzFSqdHVWfPIaTJxmla/fP/RfdgjuHakVel4EQQrTGz4q8sshlNifJxtCGMBgXt5GUGZoD9n44ucHiTjSXgegsKKrCKS/W2phZeRvHPPprc00fpak65/3nExRIzHE00gAAAA"
   },
   {
     "id": "talking-head-videos-26-bn-event",
@@ -849,8 +1030,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/26-bn-event.mp4",
-    "posterPath": "/assets/talking-head-videos/26-bn-event-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/26-bn-event-poster-lg.webp",
     "duration": "0:59",
     "durationSec": 59.7,
     "resolution": "1080x1920",
@@ -861,7 +1041,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/26-bn-event-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/26-bn-event-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/26-bn-event-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/26-bn-event-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/26-bn-event-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBACdASoQABwAPtFUo0uoJKMhsAgBABoJQApgWZg+PPcFwHFx/t0hVGj6TO5YUADMFBeoMya7PDfGZ5DSwAEJ3WTNZ3Z52774JogWsvLuKKE1jeB+xSaz3lnQsZzE3BtHeQRuaS1XCzfrD95KnJ64tWHhDynD2Kk+dYLUTl+Tt3ReHrj6nXSZ35v6l4UlOiifZc5xPnzzslBEwHw7D+cq/rFAasbeUhpZ+GUbEym+lP8pGnBhzeR90kxrZxHnRTlAAAAA"
   },
   {
     "id": "talking-head-videos-a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies",
@@ -871,8 +1057,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies.mp4",
-    "posterPath": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-poster-lg.webp",
     "duration": "0:59",
     "durationSec": 59.4,
     "resolution": "720x1280",
@@ -883,7 +1068,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/a-hobby-becomes-powerful-when-you-invest-in-learning-udemy-is-a-good-place-to-start-hobbies-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACwBACdASoQABwAPtFcpkyoJSOiMAgBABoJaACdL1yVc4T5HQpz8VvH86t84ViAAOGBhayfecsn/OR6RbVRk7ZzdsYKPCy1o+u8yWzLZ9vNMRi0vR5UKDQdcXpSeOJiBasm6OjWAzvSdRtyf2hUYLYeXhhY+bmCXiGyNig2MWz0qiFwiJn3X366JkpT0pTe6HgFAFp3tRaWZnMTr7x362AFg3wZ2LHJmeZ7S5yXnG/jmdT3a3dGJFClmTqVC5c9QAA="
   },
   {
     "id": "talking-head-videos-final-1-1",
@@ -893,8 +1084,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/final-1-1.mp4",
-    "posterPath": "/assets/talking-head-videos/final-1-1-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/final-1-1-poster-lg.webp",
     "duration": "1:05",
     "durationSec": 65.8,
     "resolution": "1080x1920",
@@ -905,7 +1095,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/final-1-1-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/final-1-1-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/final-1-1-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/final-1-1-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/final-1-1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJQBdgMY2bzHIPgiYDX7j9u6iaBxwA/tZ+8H+jS8gd8TNtSv18ooChEXG+bJhv+bhqbmkwLcn2BWC3jL0yPrH5zV97zAoA/0fMSQNkYYhQ+qD992E9m4ofaah0WuPJMPcyjm8wby1WBSursbtbvzegBhpG3WZ+0kg9z/9/LqYAAA=="
   },
   {
     "id": "talking-head-videos-final-2-1",
@@ -915,10 +1111,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/final-2-1.mp4",
-    "posterPath": "/assets/talking-head-videos/final-2-1-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/final-2-1-poster-lg.webp",
     "duration": "1:21",
-    "durationSec": 81.0,
+    "durationSec": 81,
     "resolution": "1080x1920",
     "sizeFormatted": "96.5 MB",
     "driveFileId": "1kE6kcjwrF_r0dKdfs3D0nBysgmBp2CF4",
@@ -927,7 +1122,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/final-2-1-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/final-2-1-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/final-2-1-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/final-2-1-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/final-2-1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBACdASoQABwAPtFUpEuoJKOhsAgBABoJQBhQMYOb7QF2g+wpk17b+kTuxcAA/sVHW0bovy2wcUZz9cxBm2V0C88azDlgEiigPZ/KnhLpDRLDB+LsMEmxq49UhVxXc++peAZw3ETJYnu5ytcdAnQOlueFIJPsjumJnntwNLpA5AqGer6A2dlmVCISlunILIlsU/NU3qGigKIXp7eEwg1XhEg57nQ9vPDKpXhdAAA="
   },
   {
     "id": "talking-head-videos-godrej-s-3rd-nagpur-project",
@@ -937,10 +1138,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project.mp4",
-    "posterPath": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-poster-lg.webp",
     "duration": "1:30",
-    "durationSec": 90.0,
+    "durationSec": 90,
     "resolution": "1080x1920",
     "sizeFormatted": "116.7 MB",
     "driveFileId": "1-Ez27ARKgadFKBvw3WcQOrYI-HHsJkvt",
@@ -949,7 +1149,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/godrej-s-3rd-nagpur-project-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAACQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJQBOmUGTlWAYb5osXseXbOy3j3ExERoPvQq1oAADMo8J6/lX+C2hBLKgxSmde6J8yQ2qmyfGzA+WlgED04wU6DYxmxhkT1/zcHHfFqpCJtWuKqNac5hEus/YIhz5+ONSssJGxE/eWJalFKocHQaT+KhGijEXWa6MQmFyieVM2n2Pv4KfS/Gvc3PMwpSpv/DTlmHRqScyHyQmvteRvwgasnDAvfzxjAm3EnylOR7/mUAAA"
   },
   {
     "id": "talking-head-videos-hongkong-reel-6-3",
@@ -959,8 +1165,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/hongkong-reel-6-3.mp4",
-    "posterPath": "/assets/talking-head-videos/hongkong-reel-6-3-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/hongkong-reel-6-3-poster-lg.webp",
     "duration": "0:36",
     "durationSec": 36.6,
     "resolution": "1080x1920",
@@ -971,7 +1176,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/hongkong-reel-6-3-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/hongkong-reel-6-3-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/hongkong-reel-6-3-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/hongkong-reel-6-3-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/hongkong-reel-6-3-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAADQBACdASoQABwAPtFUo0uoJKMhsAgBABoJZgC7B3gGyoRfbigOBLAUUCrbCWqjIAD+hei0vPwwFpeyrWJtrRjfwA57uu4YRwZ553RRo5U5OWyTEKTqSuIT63stBBRdKajEvNh1+5/QmYA43a0NkGo7Ag8S2+9K6yoi/J/Bowf2DQZdPI55ew2QUeAZXxyi11+0hv/8xHOchEf29hUnHG7hkLYr6sSlPIWYkK5yERaK3fjPi1cwaa5BGIz5G7fuftl8n4dZrT0qMeTofdt/VoQAAGPYO7/nZzVPkAAA"
   },
   {
     "id": "talking-head-videos-jewelsteps-v2",
@@ -981,8 +1192,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/jewelsteps-v2.mp4",
-    "posterPath": "/assets/talking-head-videos/jewelsteps-v2-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/jewelsteps-v2-poster-lg.webp",
     "duration": "0:34",
     "durationSec": 34.1,
     "resolution": "1440x2560",
@@ -993,7 +1203,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/jewelsteps-v2-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/jewelsteps-v2-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/jewelsteps-v2-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/jewelsteps-v2-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/jewelsteps-v2-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAABwBACdASoQABwAPtFUpEuoJKOhsAgBABoJYgCsAYuGtnz+H+maFM/9PkXu5gD+0ERNnF3zq0qe0XOApDEb1XGyIt3zBwP/tEwmDcHgoL13zRYqAALAiQPDGHn0rfY/nLtWcsHhqQg00ZDgQtfAJhRkZ+3zkFz2+luPk2ZPO0cAH7FVXhpvwLqoTrfjPhzQb83ZeBINXz1jLGGNka69es3pZ4R9npNBDqXLv3WD2V0xCeW3PEyZ4ZRgg+Ea83APyfHDXIXqW5OX6dCOMRtBfd99H6KkX1ZpArlQ1ncAZLhKwPJNIdQ33AAA"
   },
   {
     "id": "talking-head-videos-jgt-dubai-1v",
@@ -1003,8 +1219,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/jgt-dubai-1v.mp4",
-    "posterPath": "/assets/talking-head-videos/jgt-dubai-1v-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/jgt-dubai-1v-poster-lg.webp",
     "duration": "0:39",
     "durationSec": 39.3,
     "resolution": "1440x2560",
@@ -1015,7 +1230,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/jgt-dubai-1v-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/jgt-dubai-1v-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/jgt-dubai-1v-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/jgt-dubai-1v-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/jgt-dubai-1v-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwAwCdASoQABwAPtFUo0uoJKMhsAgBABoJbACdABSk/mNrFtqWiiIAAOJPf9mMKXPHOqDdrOluPYleazovqnyCFRNCPL4RHc/A6XrA6DcxDt/BRMtGarGqw/EWnv7z6mb8ho3lUxA0s1jg6hr6Mn7EIMttihRCAMsVg0WGxbp3icbXOzjPP5Td3fmQCwoE2OzGlrlV+Dx8Xl6z71ysCwuaKD0wQnXgAAA="
   },
   {
     "id": "talking-head-videos-lispa-mam-reel",
@@ -1025,8 +1246,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/lispa-mam-reel.mp4",
-    "posterPath": "/assets/talking-head-videos/lispa-mam-reel-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/lispa-mam-reel-poster-lg.webp",
     "duration": "0:45",
     "durationSec": 45.1,
     "resolution": "1440x2560",
@@ -1037,29 +1257,40 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/lispa-mam-reel-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/lispa-mam-reel-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/lispa-mam-reel-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/lispa-mam-reel-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/lispa-mam-reel-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABwBACdASoQABwAPtFUo0uoJKMhsAgBABoJaACdAYxOyaGIAZ/ksxpcx0vlEgDiGOh0CXhjvn9+JYDl5R6PDH3uWgkMvTsLN6L2DU62DNybgEJxHyZj7FfxbZ5vd8+569BUUrH+4hn4i9p+FGpRXWd3BP85KYAMydwGDSYLPZj36PxKcWo+iCPtP9cA2nfQjt7yAYhsArIgEcnCFDI52C3wpL/oHNvUXmHBPzHJBNTFIfe55aMJZZErYwAAAA=="
   },
   {
     "id": "talking-head-videos-one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece",
-    "title": "One AI prompt showed me the exact skill gap holding me back \ud83d\udc23i tried something interesting rece",
+    "title": "One AI prompt showed me the exact skill gap holding me back 🐣i tried something interesting rece",
     "category": "Talking Head & Reels",
     "folder": "Talking Head Videos",
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece.mp4",
-    "posterPath": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-poster-lg.webp",
     "duration": "1:01",
     "durationSec": 61.4,
     "resolution": "720x1280",
     "sizeFormatted": "13.3 MB",
     "driveFileId": "1X86bULWnPsffy93MZM57MgjorNt0mvY8",
-    "driveFileName": "One AI prompt showed me the exact skill gap holding me back \ud83d\udc23i tried something interesting rece.mp4",
+    "driveFileName": "One AI prompt showed me the exact skill gap holding me back 🐣i tried something interesting rece.mp4",
     "tags": [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/one-ai-prompt-showed-me-the-exact-skill-gap-holding-me-back-i-tried-something-interesting-rece-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBACdASoQABwAPtE4sFMoIiWjmAEAGglsAJ0ygCW3SZ90jfnR7ktHZsaz7AAA3VhgLLEzcuGXktL3u2IJPlmN6IdSbsXNeT/psYpvs9KPunZwuO2zqrYWCYm9WMdeVEQEpc59pidQC+7Tqg9sz0oOhIVYJGg+ZozDFPp39faeo0md8jj9q9PYX6wE6DIHFsf36aMXnEEgnMA+QsPrX+r2ksX0EkZPnOoP896KEngVzXxXLksPyKiO8jbTAzmwiCO7RMQAAAA="
   },
   {
     "id": "talking-head-videos-sample-31",
@@ -1069,10 +1300,9 @@ export const PROJECTS: Project[] = [
     "folderSlug": "talking-head-videos",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/talking-head-videos/sample-31.mp4",
-    "posterPath": "/assets/talking-head-videos/sample-31-poster.jpg",
+    "posterPath": "/assets/talking-head-videos/sample-31-poster-lg.webp",
     "duration": "1:23",
-    "durationSec": 83.0,
+    "durationSec": 83,
     "resolution": "1080x1920",
     "sizeFormatted": "84.8 MB",
     "driveFileId": "1_epvSA3Y2tk8B0IVZNWTSkkKwxC8U9Lb",
@@ -1081,7 +1311,13 @@ export const PROJECTS: Project[] = [
       "Talking Head & Reels",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/talking-head-videos/sample-31-prev.mp4",
+    "sdSrc": "/assets/talking-head-videos/sample-31-sd.mp4",
+    "hdSrc": "/assets/talking-head-videos/sample-31-hd.mp4",
+    "posterSm": "/assets/talking-head-videos/sample-31-poster-sm.webp",
+    "posterLg": "/assets/talking-head-videos/sample-31-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoQABwAPtFWpUwoJKOiMAgBABoJQAAg+xJaNzsoKe3xUqou3AD2rpaVetx6e/RlkerFx+tK96Fo9yeXSLsz9WPLo7in+8UsiiUwLiuGmt3KcZx2kArxkEZp+jsZN9eW6ggYBNSMSs2kwstoQegcerSsMVXSbsSpmg+pjcqb/NIhm6Hk49KeBjyzc6AAAA=="
   },
   {
     "id": "podcasts-longform-leos-pros-english-acadamy-podcast-1",
@@ -1091,8 +1327,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "podcasts-longform",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1.mp4",
-    "posterPath": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-poster.jpg",
+    "posterPath": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-poster-lg.webp",
     "duration": "1:17",
     "durationSec": 77.2,
     "resolution": "1440x2560",
@@ -1103,7 +1338,13 @@ export const PROJECTS: Project[] = [
       "Podcasts & Long-Form",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-prev.mp4",
+    "sdSrc": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-sd.mp4",
+    "hdSrc": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-hd.mp4",
+    "posterSm": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-poster-sm.webp",
+    "posterLg": "/assets/podcasts-longform/leos-pros-english-acadamy-podcast-1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBACdASoQABwAPtFWo0uoJKMhsAgBABoJZgCdIBggvUu93BGodaxxeqSKgwChgAD+h0QAg3pZjk39K9n9O5m3pQ08zD2Rl68KMOnL8qmRnxHjiw5qArl9eB+a7KZ/RaifEzPP98oLtmjd4JlzxiIfoEQDipkhgHcUkZc6c/3+LuUt0HRc82RAfgYG/b9l/RTPxKHAiN1ACz+leaIlKhI2RMevt7SBS5G5mMH5RY4Q8lbhYRhSzae9QAnt1gJmSAAAAA=="
   },
   {
     "id": "podcasts-longform-prestige-realtors",
@@ -1113,8 +1354,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "podcasts-longform",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/podcasts-longform/prestige-realtors.mp4",
-    "posterPath": "/assets/podcasts-longform/prestige-realtors-poster.jpg",
+    "posterPath": "/assets/podcasts-longform/prestige-realtors-poster-lg.webp",
     "duration": "0:53",
     "durationSec": 53.8,
     "resolution": "1080x1920",
@@ -1125,7 +1365,13 @@ export const PROJECTS: Project[] = [
       "Podcasts & Long-Form",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/podcasts-longform/prestige-realtors-prev.mp4",
+    "sdSrc": "/assets/podcasts-longform/prestige-realtors-sd.mp4",
+    "hdSrc": "/assets/podcasts-longform/prestige-realtors-hd.mp4",
+    "posterSm": "/assets/podcasts-longform/prestige-realtors-poster-sm.webp",
+    "posterLg": "/assets/podcasts-longform/prestige-realtors-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBACdASoQABwAPtFUo0uoJKMhsAgBABoJZQAD4xouD5rqBqjCKI7hOAAA/psXfYHZsezdYKnc1WV3DmdW0FtxLmnj1zs5BKTgg66bHsT1qrgNJongx8sYkep0+3A8958JRuBA/KVfF9344NGNTQXQ4R6I/kGIadR6MZZRteZR13Kjr+sWEJ1jg04pG80agkTeGu3kuGoI4ypIvgnpbMJEIFDiYg7eOVNAAAAA"
   },
   {
     "id": "podcasts-longform-video-553",
@@ -1135,8 +1381,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "podcasts-longform",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/podcasts-longform/video-553.mp4",
-    "posterPath": "/assets/podcasts-longform/video-553-poster.jpg",
+    "posterPath": "/assets/podcasts-longform/video-553-poster-lg.webp",
     "duration": "0:42",
     "durationSec": 42.5,
     "resolution": "720x1280",
@@ -1147,7 +1392,13 @@ export const PROJECTS: Project[] = [
       "Podcasts & Long-Form",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/podcasts-longform/video-553-prev.mp4",
+    "sdSrc": "/assets/podcasts-longform/video-553-sd.mp4",
+    "hdSrc": "/assets/podcasts-longform/video-553-hd.mp4",
+    "posterSm": "/assets/podcasts-longform/video-553-poster-sm.webp",
+    "posterLg": "/assets/podcasts-longform/video-553-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBACdASoQABwAPtE4sFMoIiWjmAEAGglAE6Axb5kw5hZZZkWnzbJTvVkuAP7w4AxniAkv2whSIkGDCiVxiYiV5Pcc9Dwmn9fMdy+pj2vMYaZ/1G5omKafucla1HdS8hSBxwy5GnHkolRz5MBd9MxVdnQZFtU6fY7iTCeA033VLibYzs0tUEmoX4FcW170NLrtGq9ip4MepHb4vDRd+mUGojmL51jMpTGwg3dyvqFCmDJPOnXumagAAAA="
   },
   {
     "id": "podcasts-longform-video-816",
@@ -1157,8 +1408,7 @@ export const PROJECTS: Project[] = [
     "folderSlug": "podcasts-longform",
     "aspect": "9:16",
     "orientation": "9:16 Vertical",
-    "videoPath": "/assets/podcasts-longform/video-816.mp4",
-    "posterPath": "/assets/podcasts-longform/video-816-poster.jpg",
+    "posterPath": "/assets/podcasts-longform/video-816-poster-lg.webp",
     "duration": "0:22",
     "durationSec": 22.1,
     "resolution": "720x1280",
@@ -1169,6 +1419,12 @@ export const PROJECTS: Project[] = [
       "Podcasts & Long-Form",
       "Vertical",
       "Drive Original"
-    ]
+    ],
+    "previewSrc": "/assets/podcasts-longform/video-816-prev.mp4",
+    "sdSrc": "/assets/podcasts-longform/video-816-sd.mp4",
+    "hdSrc": "/assets/podcasts-longform/video-816-hd.mp4",
+    "posterSm": "/assets/podcasts-longform/video-816-poster-sm.webp",
+    "posterLg": "/assets/podcasts-longform/video-816-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoQABwAPtE4sFMoIiWjmAEAGglkAJ0ME7IisYAYljPhis2yfq80zdgBAAD+8NMIIGtwX3Kit6+hjJ6rHxqHNnkEnL7q5+SW4DzLvOi6isvUp+w3LQGgbm+4pXDwr7HQYcU0Z11HS6xEYK/UJ2tBrbhfc47j55khXzVam0mRO8oXGM603bzfFyCfWZXI+9RgX+1qvBLFFoPdztyOhJbXxUlmbhRKdYlNErC+AAAA"
   }
 ];

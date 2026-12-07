@@ -2,6 +2,7 @@
 
 import React from "react";
 import { SectionWrapper } from "./SectionWrapper";
+import { AvatarMedia } from "./AvatarMedia";
 import { MapPin, Film, Sparkles, CheckCircle2, Clock, Layers, Award, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
@@ -56,17 +57,7 @@ export function About() {
                 
                 {/* Avatar Frame */}
                 <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-accent/80 p-0.5 bg-[#020308] shadow-xl shadow-accent/20">
-                  <picture>
-                    <source
-                      media="(prefers-reduced-motion: reduce)"
-                      srcSet="/assets/brand/avatar-static.png"
-                    />
-                    <img
-                      src="/assets/brand/avatar.gif"
-                      alt="Dhairya - Video Editor & Cameraman"
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                  </picture>
+                  <AvatarMedia />
                 </div>
               </div>
 

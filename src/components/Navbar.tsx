@@ -72,8 +72,10 @@ export function Navbar() {
           >
             <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20 p-0.5 bg-black/40 group-hover:border-accent group-hover:shadow-[0_0_12px_rgba(34,211,238,0.5)] transition-all">
               <img
-                src="/assets/brand/avatar-static.png"
+                src="/assets/brand/avatar-static.webp"
                 alt="Dhairya"
+                width={32}
+                height={32}
                 className="w-full h-full object-cover rounded-full"
               />
             </div>

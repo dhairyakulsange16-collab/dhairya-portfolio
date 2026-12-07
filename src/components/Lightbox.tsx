@@ -12,13 +12,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Info,
-  Sparkles,
   ArrowUpRight,
-  Film,
-  HardDrive,
+  RotateCcw,
+  Loader2,
 } from "lucide-react";
 import { Project } from "@/data/projects";
 import { safeTrack } from "@/lib/analytics";
+import { shouldUseHdPlayback } from "@/lib/network";
 
 interface LightboxProps {
   project: Project | null;
@@ -28,53 +28,194 @@ interface LightboxProps {
 }
 
 export function Lightbox({ project, projects, onClose, onNavigate }: LightboxProps) {
+  if (!project) return null;
+  return (
+    <LightboxInner
+      key={project.id}
+      project={project}
+      projects={projects}
+      onClose={onClose}
+      onNavigate={onNavigate}
+    />
+  );
+}
+
+interface LightboxInnerProps {
+  project: Project;
+  projects: Project[];
+  onClose: () => void;
+  onNavigate: (project: Project) => void;
+}
+
+function LightboxInner({ project, projects, onClose, onNavigate }: LightboxInnerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const waitingTimestampsRef = useRef<number[]>([]);
+  const resumeTimeRef = useRef<number>(0);
 
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [quality, setQuality] = useState<"hd" | "sd">(() =>
+    shouldUseHdPlayback() && project.hdSrc ? "hd" : project.sdSrc ? "sd" : "hd"
+  );
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(true);
+  const [hasError, setHasError] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [duration, setDuration] = useState(project.durationSec || 0);
   const [currentTime, setCurrentTime] = useState(0);
   const [showDetails, setShowDetails] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const isVideo = Boolean(project?.videoPath);
-  const isVertical = project?.aspect === "9:16";
+  const activeSrc =
+    (quality === "hd" ? project.hdSrc : project.sdSrc) ||
+    project.sdSrc ||
+    project.hdSrc ||
+    project.videoPath ||
+    "";
+  const posterUrl = project.posterLg || project.posterPath;
+  const isVideo = Boolean(activeSrc);
+  const isVertical = project.aspect === "9:16";
 
-  const currentIndex = projects.findIndex((p) => p.id === project?.id);
-  const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : projects[projects.length - 1];
-  const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : projects[0];
+  const currentIndex = projects.findIndex((p) => p.id === project.id);
+  const prevProject =
+    currentIndex > 0 ? projects[currentIndex - 1] : projects[projects.length - 1];
+  const nextProject =
+    currentIndex < projects.length - 1 ? projects[currentIndex + 1] : projects[0];
 
   // Lock body scroll when open & track video view
   useEffect(() => {
-    if (project) {
-      document.body.style.overflow = "hidden";
-      safeTrack("video_open", { category: project.category });
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = "hidden";
+    safeTrack("video_open", { category: project.category });
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, [project]);
+  }, [project.category]);
 
-  // Autoplay video when project changes
+  // Pause & release video source when lightbox closes or unmounts
   useEffect(() => {
-    if (isVideo && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+    const video = videoRef.current;
+    return () => {
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+    };
+  }, []);
+
+  // Preload ONLY metadata of next & previous items on idle using detached off-DOM elements
+  useEffect(() => {
+    const preloadEls: HTMLVideoElement[] = [];
+    const preferHd = shouldUseHdPlayback();
+
+    const triggerIdlePreload = () => {
+      [prevProject, nextProject].forEach((adj) => {
+        if (!adj || adj.id === project.id) return;
+        const adjSrc =
+          (preferHd ? adj.hdSrc : adj.sdSrc) ||
+          adj.sdSrc ||
+          adj.hdSrc ||
+          adj.videoPath;
+        if (!adjSrc) return;
+        const el = document.createElement("video");
+        el.preload = "metadata";
+        el.src = adjSrc;
+        preloadEls.push(el);
+      });
+    };
+
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+
+    if (typeof win.requestIdleCallback === "function") {
+      idleId = win.requestIdleCallback(triggerIdlePreload, { timeout: 1200 });
+    } else {
+      timerId = setTimeout(triggerIdlePreload, 700);
     }
-  }, [project, isVideo]);
+
+    return () => {
+      if (idleId !== null && typeof win.cancelIdleCallback === "function") {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        clearTimeout(timerId);
+      }
+      preloadEls.forEach((el) => {
+        el.removeAttribute("src");
+        el.load();
+      });
+    };
+  }, [project.id, prevProject, nextProject]);
+
+  const handleCanPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (resumeTimeRef.current > 0) {
+      const target = resumeTimeRef.current;
+      resumeTimeRef.current = 0;
+      if (Math.abs(video.currentTime - target) > 0.3) {
+        video.currentTime = target;
+      }
+    }
+
+    video
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setIsBuffering(false);
+      })
+      .catch(() => {
+        setIsPlaying(false);
+        setIsBuffering(false);
+      });
+  };
+
+  const handlePlaying = () => {
+    setHasPlayed(true);
+    setIsPlaying(true);
+    setIsBuffering(false);
+    setHasError(false);
+  };
+
+  const handleWaiting = () => {
+    setIsBuffering(true);
+    const now = Date.now();
+    const recent = waitingTimestampsRef.current.filter((t) => now - t <= 10_000);
+    recent.push(now);
+    waitingTimestampsRef.current = recent;
+
+    // Auto-downgrade from HD to SD after 3 stalls within 10 seconds
+    if (recent.length >= 3 && quality === "hd" && project.sdSrc) {
+      resumeTimeRef.current = videoRef.current?.currentTime || 0;
+      waitingTimestampsRef.current = [];
+      setQuality("sd");
+    }
+  };
+
+  const handleRetry = () => {
+    setHasError(false);
+    setIsBuffering(true);
+    const video = videoRef.current;
+    if (video) {
+      video.load();
+      video.play().catch(() => {});
+    }
+  };
 
   const togglePlay = useCallback(() => {
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
+      videoRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
     } else {
       videoRef.current.pause();
       setIsPlaying(false);
@@ -120,7 +261,6 @@ export function Lightbox({ project, projects, onClose, onNavigate }: LightboxPro
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!project) return;
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") onNavigate(prevProject);
       if (e.key === "ArrowRight") onNavigate(nextProject);
@@ -135,15 +275,13 @@ export function Lightbox({ project, projects, onClose, onNavigate }: LightboxPro
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [project, onClose, onNavigate, prevProject, nextProject, togglePlay, toggleMute]);
+  }, [onClose, onNavigate, prevProject, nextProject, togglePlay, toggleMute]);
 
   const formatTime = (secs: number) => {
     const m = Math.floor(secs / 60);
     const s = Math.floor(secs % 60);
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
-
-  if (!project) return null;
 
   return (
     <div
@@ -217,19 +355,80 @@ export function Lightbox({ project, projects, onClose, onNavigate }: LightboxPro
         >
           {isVideo ? (
             <>
+              {/* Instant High-Res Poster Underlay until first frame plays */}
+              {posterUrl && (
+                <img
+                  src={posterUrl}
+                  alt={project.title}
+                  className={`absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${
+                    hasPlayed ? "opacity-0" : "opacity-100"
+                  }`}
+                />
+              )}
+
               <video
+                key={`${project.id}-${quality}`}
                 muted={isMuted}
                 ref={videoRef}
-                src={project.videoPath}
-                poster={project.posterPath}
+                src={activeSrc}
+                poster={posterUrl}
+                preload="metadata"
                 playsInline
                 controls={false}
+                onCanPlay={handleCanPlay}
+                onPlaying={handlePlaying}
+                onWaiting={handleWaiting}
+                onStalled={() => setIsBuffering(true)}
+                onError={() => {
+                  setHasError(true);
+                  setIsBuffering(false);
+                }}
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 onEnded={() => setIsPlaying(false)}
                 onClick={togglePlay}
-                className="w-full h-full object-contain cursor-pointer"
+                className={`w-full h-full object-contain cursor-pointer transition-opacity duration-200 ${
+                  hasPlayed ? "opacity-100" : "opacity-0"
+                }`}
               />
+
+              {/* Subtle Buffering Indicator */}
+              {isBuffering && !hasError && (
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                  <div className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/75 border border-white/15 backdrop-blur-md text-xs text-zinc-200">
+                    <Loader2 className="w-4 h-4 text-accent animate-spin" />
+                    <span>Buffering {quality.toUpperCase()}...</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Error State with Retry */}
+              {hasError && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/80 z-20 p-4 text-center">
+                  <p className="text-sm text-zinc-300">Playback interrupted.</p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={handleRetry}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-black text-xs font-semibold hover:opacity-90 transition-opacity"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Retry</span>
+                    </button>
+                    {quality === "hd" && project.sdSrc && (
+                      <button
+                        onClick={() => {
+                          setHasError(false);
+                          setIsBuffering(true);
+                          setQuality("sd");
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20 transition-colors"
+                      >
+                        <span>Switch to SD</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {/* Video Player Floating Overlay Controls */}
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col gap-2 z-10">
@@ -270,16 +469,31 @@ export function Lightbox({ project, projects, onClose, onNavigate }: LightboxPro
                     </span>
                   </div>
 
-                  <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest hidden sm:inline">
-                    {project.aspect} • {project.resolution}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {project.sdSrc && project.hdSrc && (
+                      <button
+                        onClick={() => {
+                          resumeTimeRef.current = videoRef.current?.currentTime || 0;
+                          setIsBuffering(true);
+                          setQuality((q) => (q === "hd" ? "sd" : "hd"));
+                        }}
+                        className="px-2 py-0.5 rounded bg-white/10 border border-white/10 text-[10px] font-mono text-zinc-300 hover:text-white hover:border-accent/50 transition-colors"
+                        title="Toggle Video Quality"
+                      >
+                        {quality.toUpperCase()}
+                      </button>
+                    )}
+                    <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest hidden sm:inline">
+                      {project.aspect} • {project.resolution}
+                    </span>
+                  </div>
                 </div>
               </div>
             </>
           ) : (
             <div className="w-full h-full flex items-center justify-center p-2">
               <img
-                src={project.posterPath}
+                src={posterUrl}
                 alt={project.title}
                 className="max-h-full max-w-full object-contain rounded-xl"
               />

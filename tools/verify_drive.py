@@ -27,6 +27,7 @@ actual_manual = {p["id"] for p in projects if p.get("source") == "manual-local"}
 actual_drive = {p["driveFileId"] for p in projects if p.get("source") != "manual-local"}
 mismatches += len(actual_manual ^ expected_manual) + len(actual_drive ^ set(drive_file_map))
 mismatches += len(projects) - len({p["id"] for p in projects})
+
 for directory, _, filenames in os.walk(os.path.join(workspace, "public", "assets")):
     for name in filenames:
         if os.path.getsize(os.path.join(directory, name)) > 50_000_000:
@@ -34,15 +35,34 @@ for directory, _, filenames in os.walk(os.path.join(workspace, "public", "assets
             mismatches += 1
 
 for p in projects:
-    v_abs = os.path.join(workspace, "public", p["videoPath"].lstrip("/"))
-    if not os.path.exists(v_abs) or os.path.getsize(v_abs) < 1000:
-        print("Mismatch video:", p["videoPath"])
-        mismatches += 1
+    # Verify optimized delivery assets: previewSrc, sdSrc, hdSrc, posterSm, posterLg
+    for v_key in ("previewSrc", "sdSrc", "hdSrc"):
+        rel_v = p.get(v_key)
+        if not rel_v:
+            print(f"Missing {v_key} on:", p["id"])
+            mismatches += 1
+        else:
+            v_abs = os.path.join(workspace, "public", rel_v.lstrip("/"))
+            if not os.path.exists(v_abs) or os.path.getsize(v_abs) < 1000:
+                print(f"Missing or empty {v_key} file:", rel_v)
+                mismatches += 1
 
-    p_abs = os.path.join(workspace, "public", p["posterPath"].lstrip("/"))
-    if not os.path.exists(p_abs) or os.path.getsize(p_abs) < 100:
-        print("Mismatch poster:", p["posterPath"])
-        mismatches += 1
+    if p.get("videoPath"):
+        v_abs = os.path.join(workspace, "public", p["videoPath"].lstrip("/"))
+        if not os.path.exists(v_abs) or os.path.getsize(v_abs) < 1000:
+            print("Mismatch fallback videoPath:", p["videoPath"])
+            mismatches += 1
+
+    for p_key in ("posterSm", "posterLg", "posterPath"):
+        rel_p = p.get(p_key)
+        if not rel_p:
+            print(f"Missing {p_key} on:", p["id"])
+            mismatches += 1
+        else:
+            p_abs = os.path.join(workspace, "public", rel_p.lstrip("/"))
+            if not os.path.exists(p_abs) or os.path.getsize(p_abs) < 100:
+                print(f"Missing or empty {p_key} file:", rel_p)
+                mismatches += 1
 
     # Check source: manual-local is approved exception
     if p.get("source") == "manual-local":

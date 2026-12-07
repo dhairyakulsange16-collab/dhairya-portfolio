@@ -1,15 +1,19 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { Play, VolumeX, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { Play, VolumeX } from "lucide-react";
 import { Project } from "@/data/projects";
 import { safeTrack } from "@/lib/analytics";
+import { getNetworkHints } from "@/lib/network";
 
 interface VideoCardProps {
   project: Project;
   onSelect: (project: Project) => void;
   activePlayingId?: string | null;
   onActivate?: (id: string | null) => void;
+  onVisibilityChange?: (id: string, isVisible: boolean, el: HTMLElement | null) => void;
+  isPriority?: boolean;
 }
 
 export function VideoCard({
@@ -17,70 +21,115 @@ export function VideoCard({
   onSelect,
   activePlayingId,
   onActivate,
+  onVisibilityChange,
+  isPriority = false,
 }: VideoCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isInView, setIsInView] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isVideo = Boolean(project.videoPath);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [hints, setHints] = useState(() => ({
+    saveData: false,
+    reducedMotion: false,
+    isTouch: false,
+  }));
+
+  const previewUrl = project.previewSrc || project.sdSrc || project.videoPath;
+  const posterUrl = project.posterSm || project.posterPath;
+  const isVideo = Boolean(previewUrl || project.hdSrc || project.sdSrc);
   const isVertical = project.aspect === "9:16";
-  const shouldPlay = isVideo && activePlayingId === project.id;
 
-  // Lazy-load using IntersectionObserver
+  const previewsDisabled = hints.saveData || hints.reducedMotion;
+  const isActive = isVideo && !previewsDisabled && activePlayingId === project.id;
+
+  useEffect(() => {
+    const detected = getNetworkHints();
+    setHints({
+      saveData: detected.saveData,
+      reducedMotion: detected.reducedMotion,
+      isTouch: detected.isTouch,
+    });
+  }, []);
+
+  // Touch/mobile IntersectionObserver (>60% visible) to coordinate centered preview
   useEffect(() => {
     const el = cardRef.current;
-    if (!el) return;
+    if (!el || !onVisibilityChange || !hints.isTouch || previewsDisabled) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsInView(true);
-            observer.unobserve(el);
-          }
+          onVisibilityChange(
+            project.id,
+            entry.isIntersecting && entry.intersectionRatio >= 0.6,
+            el
+          );
         });
       },
-      { rootMargin: "200px" }
+      { threshold: [0.6] }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      onVisibilityChange(project.id, false, null);
+    };
+  }, [project.id, hints.isTouch, previewsDisabled, onVisibilityChange]);
 
-  // Manage single-video playback
+  // Mount & play ONLY when active; release src & abort network on deactivate/unmount
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-
-    if (shouldPlay) {
-      video.play().catch(() => {
-        // Autoplay policy fallback
-      });
-    } else {
-      video.pause();
+    if (!isActive || !video) {
+      setIsVideoPlaying(false);
+      return;
     }
-  }, [shouldPlay]);
+
+    video.play().catch(() => {
+      // Autoplay fallback
+    });
+
+    return () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      setIsVideoPlaying(false);
+    };
+  }, [isActive]);
+
+  // Cleanup hover intent timer on unmount
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current) {
+        clearTimeout(hoverTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
-    onActivate?.(project.id);
+    if (hints.isTouch || previewsDisabled) return;
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      onActivate?.(project.id);
+    }, 120);
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
-    if (activePlayingId === project.id) {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    if (!hints.isTouch && activePlayingId === project.id) {
       onActivate?.(null);
     }
   };
 
-  const handleTouch = () => {
-    if (activePlayingId !== project.id) {
-      onActivate?.(project.id);
-    }
-  };
-
   const handleClick = () => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    onActivate?.(null);
     safeTrack("video_open", { category: project.category });
     onSelect(project);
   };
@@ -91,7 +140,6 @@ export function VideoCard({
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      onTouchStart={handleTouch}
       className={`group relative rounded-2xl overflow-hidden cursor-pointer bg-[#050B2E]/60 border border-white/[0.08] transition-all duration-300 hover:border-accent hover:shadow-[0_0_28px_rgba(34,211,238,0.35)] shrink-0 select-none ${
         isVertical
           ? "w-[240px] sm:w-[280px] aspect-[9/16]"
@@ -107,30 +155,42 @@ export function VideoCard({
       }}
       aria-label={`View ${project.title}`}
     >
-      {/* Poster Image (Always rendered with lazy loading) */}
+      {/* Optimized Poster via next/image with blur placeholder */}
       <div className="absolute inset-0 w-full h-full bg-[#030712] overflow-hidden">
-        <img
-          src={project.posterPath}
+        <Image
+          src={posterUrl}
           alt={project.title}
-          loading="lazy"
-          className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
-            shouldPlay ? "opacity-0" : "opacity-100"
+          fill
+          sizes={
+            isVertical
+              ? "(max-width: 640px) 240px, 280px"
+              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          }
+          placeholder={project.blurDataURL ? "blur" : "empty"}
+          blurDataURL={project.blurDataURL}
+          priority={isPriority}
+          loading={isPriority ? "eager" : "lazy"}
+          fetchPriority={isPriority ? "high" : undefined}
+          className={`object-cover transition-all duration-500 ease-out group-hover:scale-105 ${
+            isVideoPlaying ? "opacity-0" : "opacity-100"
           }`}
         />
       </div>
 
-      {/* Video Element (Autoplays muted on hover, only one at a time) */}
-      {isVideo && isInView && (
+      {/* Single Active Preview Video Element (Mounted ONLY while active, fades in after playing event) */}
+      {isActive && previewUrl && (
         <video
           ref={videoRef}
-          src={project.videoPath}
-          poster={project.posterPath}
+          src={previewUrl}
+          poster={posterUrl}
           muted
           loop
           playsInline
-          preload="none"
+          autoPlay
+          preload="auto"
+          onPlaying={() => setIsVideoPlaying(true)}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-            shouldPlay ? "opacity-100" : "opacity-0"
+            isVideoPlaying ? "opacity-100" : "opacity-0"
           }`}
         />
       )}
@@ -147,7 +207,9 @@ export function VideoCard({
         {/* Hover Volume / Status Indicator */}
         <div
           className={`p-1.5 rounded-full bg-black/70 border border-white/10 backdrop-blur-md transition-all ${
-            shouldPlay ? "text-accent border-accent/40" : "text-zinc-400 opacity-60 group-hover:opacity-100"
+            isVideoPlaying
+              ? "text-accent border-accent/40"
+              : "text-zinc-400 opacity-60 group-hover:opacity-100"
           }`}
         >
           <VolumeX className="w-3 h-3" />

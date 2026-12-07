@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles, Film, Play } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Sparkles, Film } from "lucide-react";
 import { VideoCard } from "./VideoCard";
 import { Project, CATEGORIES, CategoryType, CATEGORY_ORDER } from "@/data/projects";
 
 interface WorkSectionsProps {
   projects: Project[];
   onSelectProject: (project: Project) => void;
+  isLightboxOpen?: boolean;
 }
 
 interface CategoryConfig {
@@ -80,11 +81,63 @@ const CATEGORY_CONFIGS: CategoryConfig[] = CATEGORY_ORDER.map(
   (key) => RAW_CATEGORY_CONFIGS[key]
 );
 
-export function WorkSections({ projects, onSelectProject }: WorkSectionsProps) {
+export function WorkSections({
+  projects,
+  onSelectProject,
+  isLightboxOpen = false,
+}: WorkSectionsProps) {
   const [activePlayingId, setActivePlayingId] = useState<string | null>(null);
   const [filterCategory, setFilterCategory] = useState<CategoryType>("All");
 
   const scrollRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
+  const visibleCardsRef = useRef<Map<string, HTMLElement>>(new Map());
+
+  // Stop any preview card playback immediately when lightbox opens
+  useEffect(() => {
+    if (isLightboxOpen) {
+      setActivePlayingId(null);
+    }
+  }, [isLightboxOpen]);
+
+  // Select the visible (>60%) touch card closest to viewport center
+  const pickCenteredVisibleCard = useCallback(() => {
+    if (isLightboxOpen) return;
+    const entries = Array.from(visibleCardsRef.current.entries());
+    if (entries.length === 0) {
+      setActivePlayingId(null);
+      return;
+    }
+
+    const vCenterX = window.innerWidth / 2;
+    const vCenterY = window.innerHeight / 2;
+    let bestId: string | null = null;
+    let bestDist = Infinity;
+
+    for (const [id, el] of entries) {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(cx - vCenterX, cy - vCenterY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestId = id;
+      }
+    }
+
+    setActivePlayingId(bestId);
+  }, [isLightboxOpen]);
+
+  const handleVisibilityChange = useCallback(
+    (id: string, isVisible: boolean, el: HTMLElement | null) => {
+      if (isVisible && el) {
+        visibleCardsRef.current.set(id, el);
+      } else {
+        visibleCardsRef.current.delete(id);
+      }
+      pickCenteredVisibleCard();
+    },
+    [pickCenteredVisibleCard]
+  );
 
   const handleScroll = (key: string, direction: "left" | "right") => {
     const el = scrollRefs.current[key];
@@ -149,7 +202,7 @@ export function WorkSections({ projects, onSelectProject }: WorkSectionsProps) {
 
       {/* Render Each Subfolder Section */}
       <div className="space-y-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {visibleConfigs.map((config) => {
+        {visibleConfigs.map((config, configIndex) => {
           const categoryProjects = projects.filter((p) => p.category === config.key);
           if (categoryProjects.length === 0) return null;
 
@@ -158,7 +211,7 @@ export function WorkSections({ projects, onSelectProject }: WorkSectionsProps) {
           return (
             <section
               key={config.key}
-              className="glass-card relative p-6 sm:p-8 rounded-3xl"
+              className="glass-card work-section-lazy relative p-6 sm:p-8 rounded-3xl"
             >
               {/* Category Header */}
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -212,26 +265,30 @@ export function WorkSections({ projects, onSelectProject }: WorkSectionsProps) {
                   className="flex items-stretch gap-5 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none"
                   style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
                 >
-                  {categoryProjects.map((project) => (
+                  {categoryProjects.map((project, projectIndex) => (
                     <div key={project.id} className="snap-start shrink-0">
                       <VideoCard
                         project={project}
                         onSelect={onSelectProject}
                         activePlayingId={activePlayingId}
                         onActivate={setActivePlayingId}
+                        onVisibilityChange={handleVisibilityChange}
+                        isPriority={configIndex === 0 && projectIndex === 0}
                       />
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {categoryProjects.map((project) => (
+                  {categoryProjects.map((project, projectIndex) => (
                     <VideoCard
                       key={project.id}
                       project={project}
                       onSelect={onSelectProject}
                       activePlayingId={activePlayingId}
                       onActivate={setActivePlayingId}
+                      onVisibilityChange={handleVisibilityChange}
+                      isPriority={configIndex === 0 && projectIndex === 0}
                     />
                   ))}
                 </div>

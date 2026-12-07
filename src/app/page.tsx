@@ -28,6 +28,7 @@ export default function Home() {
       <WorkSections
         projects={PROJECTS}
         onSelectProject={(p) => setSelectedProject(p)}
+        isLightboxOpen={Boolean(selectedProject)}
       />
 
       {/* 3. Services: 5 glass cards (End-to-end, Reels, Cameraman, Social posting, SEO) */}

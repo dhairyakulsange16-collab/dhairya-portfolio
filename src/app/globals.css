@@ -329,3 +329,9 @@ body {
     --bg-speed: 0.33;
   }
 }
+
+/* Lazy off-screen rendering for work sections */
+.work-section-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
