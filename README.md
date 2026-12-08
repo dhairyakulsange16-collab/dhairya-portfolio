@@ -1,6 +1,6 @@
 # Dhairya | Video Editor, Cameraman & Content Creator Portfolio
 
-A modern, cinematic portfolio website built for **Dhairya** — Video Editor & Cameraman based in Nagpur, India. Showcasing 51 authentic commercial productions, viral short-form reels, brand campaigns, and on-location cinematographic films.
+A modern, cinematic portfolio website built for **Dhairya** — Video Editor & Cameraman based in Nagpur, India. Showcasing 52 authentic commercial productions, viral short-form reels, brand campaigns, and on-location cinematographic films.
 
 ---
 
@@ -35,7 +35,7 @@ The gallery and project metrics read from `src/data/projects.ts`. Run the follow
 python tools/verify_drive.py
 ```
 
-Drive records are matched against the local mapping in `tools`. Ash Frames, Nishant Reel, Roast Edit, Steal an Egg, Corridor 2, Mental Hospital, Kate Gym, and Nice Music are the approved local exceptions listed in `tools/manual-sources.json`. The media pipeline adds missing Drive entries and preserves existing catalog entries. Originals remain outside the public assets directory.
+Drive records are matched against the local mapping in `tools`. Ash Frames, Nishant Reel, Roast Edit, Steal an Egg, Corridor 2, Mental Hospital, Kate Gym, Nice Music, and Bet Punishment are the approved local exceptions listed in `tools/manual-sources.json`. The media pipeline adds missing Drive entries and preserves existing catalog entries. Originals remain outside the public assets directory.
 
 ## Getting Started Locally
 

@@ -584,6 +584,37 @@ export const PROJECTS: Project[] = [
     "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoQABwAPtFUo0uoJKMhsAgBABoJZgCdAYyA33Hx8zeOkVEm6p5egAD5Ungd3srf6ivH6WNQmdioSmaYraSian3HtaCFkihr+xYeu9qNGsyDO5va0b0MFeX/8ixtQmGRYCpRyacINm70ZNuMazySFXlrrDJvewJjQRuQXr61UqeoIM5qLUX/Iny5TPEav21g9MndG3wfvjGyLy3pvAMK7CAA"
   },
   {
+    "id": "outdoor-shoot-bet-punishment",
+    "title": "Bet Punishment",
+    "category": "Outdoor Shoots",
+    "folder": "Outdoor Shoot",
+    "folderSlug": "outdoor-shoot",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "posterPath": "/assets/outdoor-shoot/bet-punishment-poster-lg.webp",
+    "duration": "0:38",
+    "durationSec": 37.6,
+    "resolution": "1080x1920",
+    "sizeFormatted": "23.4 MB",
+    "driveFileId": "manual-local-bet-punishment",
+    "driveFileName": "Bet Punishment.mp4",
+    "tags": [
+      "Bet",
+      "Challenge",
+      "Outdoor",
+      "Edit",
+      "Vertical"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-12-08",
+    "previewSrc": "/assets/outdoor-shoot/bet-punishment-prev.mp4",
+    "sdSrc": "/assets/outdoor-shoot/bet-punishment-sd.mp4",
+    "hdSrc": "/assets/outdoor-shoot/bet-punishment-hd.mp4",
+    "posterSm": "/assets/outdoor-shoot/bet-punishment-poster-sm.webp",
+    "posterLg": "/assets/outdoor-shoot/bet-punishment-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJbAC7IE1aAD0gIYqJrrSWJVNslBXP6tSAAP7byB0TgcTnIy+OTZ9R8T89R2VATUK9nCS28+6QknAhstHZH5VoxkzzKJAD0no1NqCZFH0jk8r9qb82hNutfmJkqHWq/teHuMokoUvdBXiklwaCL9vhWIL+62wU37Erx87hdvOrGIvoyWLmfFXzmZI7mR24bI6sr5tDKRtJGp9bLZGwg5ZWRikIwMfSC+voTOrwJYD9bI6zXqbf9O4e+f+TaQLJ7AmugAAA"
+  },
+  {
     "id": "outdoor-shoot-99-stores",
     "title": "99 Stores",
     "category": "Outdoor Shoots",

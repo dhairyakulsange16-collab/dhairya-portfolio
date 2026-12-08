@@ -105,5 +105,21 @@
     "approved": true,
     "dateAdded": "2026-12-07",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "outdoor-shoot-bet-punishment",
+    "title": "Bet Punishment",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\Yash\\v12\\Bet Punishment.mp4",
+    "fileName": "Bet Punishment.mp4",
+    "destinationPreview": "/assets/outdoor-shoot/bet-punishment-prev.mp4",
+    "destinationSd": "/assets/outdoor-shoot/bet-punishment-sd.mp4",
+    "destinationHd": "/assets/outdoor-shoot/bet-punishment-hd.mp4",
+    "destinationPosterSm": "/assets/outdoor-shoot/bet-punishment-poster-sm.webp",
+    "destinationPosterLg": "/assets/outdoor-shoot/bet-punishment-poster-lg.webp",
+    "category": "Outdoor Shoots",
+    "displayCategory": "On-Location & Event Shoots",
+    "approved": true,
+    "dateAdded": "2026-12-08",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
