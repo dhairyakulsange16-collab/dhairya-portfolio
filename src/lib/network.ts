@@ -59,6 +59,16 @@ export function getNetworkHints(): NetworkHints {
   return { saveData, reducedMotion, effectiveType, isTouch };
 }
 
+export const HD_BASE_URL = (
+  process.env.NEXT_PUBLIC_HD_BASE_URL || ""
+).replace(/\/+$/, "");
+
+export function resolveHdUrl(hdSrc?: string): string {
+  if (!HD_BASE_URL || !hdSrc) return "";
+  if (hdSrc.startsWith("http://") || hdSrc.startsWith("https://")) return hdSrc;
+  return `${HD_BASE_URL}${hdSrc.startsWith("/") ? "" : "/"}${hdSrc}`;
+}
+
 export function shouldUseHdPlayback(): boolean {
   if (typeof window === "undefined") return false;
   const { saveData, effectiveType } = getNetworkHints();

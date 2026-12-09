@@ -1,6 +1,6 @@
 # Dhairya | Video Editor, Cameraman & Content Creator Portfolio
 
-A modern, cinematic portfolio website built for **Dhairya** — Video Editor & Cameraman based in Nagpur, India. Showcasing 52 authentic commercial productions, viral short-form reels, brand campaigns, and on-location cinematographic films.
+A modern, cinematic portfolio website built for **Dhairya** — Video Editor & Cameraman based in Nagpur, India. Showcasing 53 authentic commercial productions, viral short-form reels, brand campaigns, and on-location cinematographic films.
 
 ---
 
@@ -35,7 +35,11 @@ The gallery and project metrics read from `src/data/projects.ts`. Run the follow
 python tools/verify_drive.py
 ```
 
-Drive records are matched against the local mapping in `tools`. Ash Frames, Nishant Reel, Roast Edit, Steal an Egg, Corridor 2, Mental Hospital, Kate Gym, Nice Music, and Bet Punishment are the approved local exceptions listed in `tools/manual-sources.json`. The media pipeline adds missing Drive entries and preserves existing catalog entries. Originals remain outside the public assets directory.
+Drive records are matched against the local mapping in `tools`. Ash Frames, Nishant Reel, Roast Edit, Steal an Egg, Corridor 2, Mental Hospital, Kate Gym, Nice Music, Bet Punishment, and AI Real Estate are the approved local exceptions listed in `tools/manual-sources.json`. The media pipeline adds missing Drive entries and preserves existing catalog entries. Originals remain outside the public assets directory.
+
+## Video Hosting
+
+To keep the Git repository and Vercel deployment lean, only the lightweight **preview** (`*-prev.mp4`, 480p muted, under 1 MB) and **SD** (`*-sd.mp4`, 720p) tiers plus optimized WebP posters are committed in `/public/assets`. The 1080p **HD** (`*-hd.mp4`) files live in `/raw/hd-archive` (gitignored). To serve HD externally in the future (e.g. Cloudflare R2 or Bunny), upload `/raw/hd-archive` to your bucket, set `NEXT_PUBLIC_HD_BASE_URL` in `.env.local` / Vercel, and set `hdSrc` on the desired entries in `src/data/projects.ts`.
 
 ## Getting Started Locally
 

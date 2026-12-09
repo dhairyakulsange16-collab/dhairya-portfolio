@@ -56,6 +56,7 @@ async function encodeSingleAsset({
   id,
   metaSource,
   dirAbs,
+  hdDirAbs,
   webDir,
   rawBase,
   posterSourcePath,
@@ -63,6 +64,9 @@ async function encodeSingleAsset({
 }) {
   if (!fs.existsSync(dirAbs)) {
     fs.mkdirSync(dirAbs, { recursive: true });
+  }
+  if (!fs.existsSync(hdDirAbs)) {
+    fs.mkdirSync(hdDirAbs, { recursive: true });
   }
 
   const prevName = `${rawBase}-prev.mp4`;
@@ -73,7 +77,7 @@ async function encodeSingleAsset({
 
   const prevAbs = path.join(dirAbs, prevName);
   const sdAbs = path.join(dirAbs, sdName);
-  const hdAbs = path.join(dirAbs, hdName);
+  const hdAbs = path.join(hdDirAbs, hdName);
   const posterSmAbs = path.join(dirAbs, posterSmName);
   const posterLgAbs = path.join(dirAbs, posterLgName);
 
@@ -236,7 +240,6 @@ async function encodeSingleAsset({
     orientation: isPortrait ? '9:16 Vertical' : (info.width === info.height ? '1:1 Square' : '16:9 Horizontal'),
     previewSrc: `${webDir}/${prevName}`,
     sdSrc: `${webDir}/${sdName}`,
-    hdSrc: `${webDir}/${hdName}`,
     posterSm: `${webDir}/${posterSmName}`,
     posterLg: `${webDir}/${posterLgName}`,
     blurDataURL,
@@ -261,6 +264,7 @@ if (singleSrc) {
     throw new Error(`Source file not found: ${singleSrc}`);
   }
   const dirAbs = path.join(ROOT, 'public', 'assets', singleCat);
+  const hdDirAbs = path.join(ROOT, 'raw', 'hd-archive', singleCat);
   const webDir = `/assets/${singleCat}`;
   const origSize = fs.statSync(singleSrc).size;
   const posterArg = getArg('--poster');
@@ -269,6 +273,7 @@ if (singleSrc) {
     id: `${singleCat}-${singleSlug}`,
     metaSource: singleSrc,
     dirAbs,
+    hdDirAbs,
     webDir,
     rawBase: singleSlug,
     posterSourcePath: posterArg,
@@ -307,16 +312,18 @@ if (singleSrc) {
     const absSourcePoster = path.join(ROOT, 'public', relPoster.replace(/^\//, ''));
 
     const dirAbs = path.dirname(absSourceVideo);
+    const hdDirAbs = path.join(ROOT, 'raw', 'hd-archive', project.folderSlug);
     const webDir = path.dirname(relVideo).replace(/\\/g, '/');
     const rawBase = path.basename(relVideo, path.extname(relVideo)).replace(/-(prev|sd|hd)$/, '');
 
     const origSize = fs.existsSync(absSourceVideo) ? fs.statSync(absSourceVideo).size : 0;
-    const metaSource = fs.existsSync(absSourceVideo) ? absSourceVideo : path.join(dirAbs, `${rawBase}-hd.mp4`);
+    const metaSource = fs.existsSync(absSourceVideo) ? absSourceVideo : path.join(hdDirAbs, `${rawBase}-hd.mp4`);
 
     const res = await encodeSingleAsset({
       id: project.id,
       metaSource,
       dirAbs,
+      hdDirAbs,
       webDir,
       rawBase,
       posterSourcePath: absSourcePoster,

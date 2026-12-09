@@ -121,5 +121,21 @@
     "approved": true,
     "dateAdded": "2026-12-08",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "ai-ugc-videos-ai-real-estate",
+    "title": "AI Real Estate",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\gandhi builders\\Output GandhiBuilders\\AI VIDEO Gandhi Builder 7.mp4",
+    "fileName": "AI VIDEO Gandhi Builder 7.mp4",
+    "destinationPreview": "/assets/ai-ugc-videos/ai-real-estate-prev.mp4",
+    "destinationSd": "/assets/ai-ugc-videos/ai-real-estate-sd.mp4",
+    "destinationHd": "/assets/ai-ugc-videos/ai-real-estate-hd.mp4",
+    "destinationPosterSm": "/assets/ai-ugc-videos/ai-real-estate-poster-sm.webp",
+    "destinationPosterLg": "/assets/ai-ugc-videos/ai-real-estate-poster-lg.webp",
+    "category": "AI UGC Videos",
+    "displayCategory": "AI UGC & E-Commerce Reels",
+    "approved": true,
+    "dateAdded": "2026-12-09",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]

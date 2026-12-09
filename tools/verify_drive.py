@@ -35,8 +35,8 @@ for directory, _, filenames in os.walk(os.path.join(workspace, "public", "assets
             mismatches += 1
 
 for p in projects:
-    # Verify optimized delivery assets: previewSrc, sdSrc, hdSrc, posterSm, posterLg
-    for v_key in ("previewSrc", "sdSrc", "hdSrc"):
+    # Verify optimized delivery assets: previewSrc, sdSrc, posterSm, posterLg (hdSrc is optional / external)
+    for v_key in ("previewSrc", "sdSrc"):
         rel_v = p.get(v_key)
         if not rel_v:
             print(f"Missing {v_key} on:", p["id"])

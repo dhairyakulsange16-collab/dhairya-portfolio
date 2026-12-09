@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Project } from "@/data/projects";
 import { safeTrack } from "@/lib/analytics";
-import { shouldUseHdPlayback } from "@/lib/network";
+import { HD_BASE_URL, resolveHdUrl, shouldUseHdPlayback } from "@/lib/network";
 
 interface LightboxProps {
   project: Project | null;
@@ -53,8 +53,10 @@ function LightboxInner({ project, projects, onClose, onNavigate }: LightboxInner
   const waitingTimestampsRef = useRef<number[]>([]);
   const resumeTimeRef = useRef<number>(0);
 
+  const hasExternalHd = Boolean(HD_BASE_URL && project.hdSrc);
+
   const [quality, setQuality] = useState<"hd" | "sd">(() =>
-    shouldUseHdPlayback() && project.hdSrc ? "hd" : project.sdSrc ? "sd" : "hd"
+    hasExternalHd && shouldUseHdPlayback() ? "hd" : "sd"
   );
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
@@ -68,9 +70,10 @@ function LightboxInner({ project, projects, onClose, onNavigate }: LightboxInner
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const activeSrc =
-    (quality === "hd" ? project.hdSrc : project.sdSrc) ||
+    (quality === "hd" && hasExternalHd
+      ? resolveHdUrl(project.hdSrc)
+      : project.sdSrc) ||
     project.sdSrc ||
-    project.hdSrc ||
     project.videoPath ||
     "";
   const posterUrl = project.posterLg || project.posterPath;
@@ -112,10 +115,10 @@ function LightboxInner({ project, projects, onClose, onNavigate }: LightboxInner
     const triggerIdlePreload = () => {
       [prevProject, nextProject].forEach((adj) => {
         if (!adj || adj.id === project.id) return;
+        const adjHasHd = Boolean(HD_BASE_URL && adj.hdSrc);
         const adjSrc =
-          (preferHd ? adj.hdSrc : adj.sdSrc) ||
+          (preferHd && adjHasHd ? resolveHdUrl(adj.hdSrc) : adj.sdSrc) ||
           adj.sdSrc ||
-          adj.hdSrc ||
           adj.videoPath;
         if (!adjSrc) return;
         const el = document.createElement("video");
@@ -470,7 +473,7 @@ function LightboxInner({ project, projects, onClose, onNavigate }: LightboxInner
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {project.sdSrc && project.hdSrc && (
+                    {hasExternalHd && project.sdSrc && (
                       <button
                         onClick={() => {
                           resumeTimeRef.current = videoRef.current?.currentTime || 0;
