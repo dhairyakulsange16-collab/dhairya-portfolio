@@ -14,6 +14,7 @@ interface VideoCardProps {
   onActivate?: (id: string | null) => void;
   onVisibilityChange?: (id: string, isVisible: boolean, el: HTMLElement | null) => void;
   isPriority?: boolean;
+  layout?: "carousel" | "grid";
 }
 
 export function VideoCard({
@@ -23,6 +24,7 @@ export function VideoCard({
   onActivate,
   onVisibilityChange,
   isPriority = false,
+  layout = "grid",
 }: VideoCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -143,7 +145,9 @@ export function VideoCard({
       className={`group relative rounded-2xl overflow-hidden cursor-pointer bg-[#050B2E]/60 border border-white/[0.08] transition-all duration-300 hover:border-accent hover:shadow-[0_0_28px_rgba(34,211,238,0.35)] shrink-0 select-none ${
         isVertical
           ? "w-[240px] sm:w-[280px] aspect-[9/16]"
-          : "w-full aspect-[16/9]"
+          : layout === "carousel"
+            ? "w-[min(76vw,460px)] aspect-[16/9]"
+            : "w-full aspect-[16/9]"
       }`}
       role="button"
       tabIndex={0}

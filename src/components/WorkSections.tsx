@@ -262,7 +262,7 @@ export function WorkSections({
                   ref={(el) => {
                     scrollRefs.current[config.key] = el;
                   }}
-                  className="flex items-stretch gap-5 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none"
+                  className="flex items-center gap-5 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none"
                   style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
                 >
                   {categoryProjects.map((project, projectIndex) => (
@@ -274,6 +274,7 @@ export function WorkSections({
                         onActivate={setActivePlayingId}
                         onVisibilityChange={handleVisibilityChange}
                         isPriority={configIndex === 0 && projectIndex === 0}
+                        layout="carousel"
                       />
                     </div>
                   ))}
