@@ -137,5 +137,37 @@
     "approved": true,
     "dateAdded": "2026-12-09",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "talking-head-videos-binance-p2p",
+    "title": "Binance P2P",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\sample 12\\v2\\Binance P2P.mp4",
+    "fileName": "Binance P2P.mp4",
+    "destinationPreview": "/assets/talking-head-videos/binance-p2p-prev.mp4",
+    "destinationSd": "/assets/talking-head-videos/binance-p2p-sd.mp4",
+    "destinationHd": "/raw/hd-archive/talking-head-videos/binance-p2p-hd.mp4",
+    "destinationPosterSm": "/assets/talking-head-videos/binance-p2p-poster-sm.webp",
+    "destinationPosterLg": "/assets/talking-head-videos/binance-p2p-poster-lg.webp",
+    "category": "Talking Head & Reels",
+    "displayCategory": "Talking Head & Founder Reels",
+    "approved": true,
+    "dateAdded": "2026-12-12",
+    "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "talking-head-videos-hidden-danger-renting-bank-accounts",
+    "title": "The Hidden Danger of Renting Bank Accounts",
+    "originalPath": "E:\\Dhairya\\Editing Assets\\Fonts\\Fonts\\Client\\sample 12\\The Hidden Danger of Renting Bank Accounts.mp4",
+    "fileName": "The Hidden Danger of Renting Bank Accounts.mp4",
+    "destinationPreview": "/assets/talking-head-videos/hidden-danger-renting-bank-accounts-prev.mp4",
+    "destinationSd": "/assets/talking-head-videos/hidden-danger-renting-bank-accounts-sd.mp4",
+    "destinationHd": "/raw/hd-archive/talking-head-videos/hidden-danger-renting-bank-accounts-hd.mp4",
+    "destinationPosterSm": "/assets/talking-head-videos/hidden-danger-renting-bank-accounts-poster-sm.webp",
+    "destinationPosterLg": "/assets/talking-head-videos/hidden-danger-renting-bank-accounts-poster-lg.webp",
+    "category": "Talking Head & Reels",
+    "displayCategory": "Talking Head & Founder Reels",
+    "approved": true,
+    "dateAdded": "2026-12-12",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
