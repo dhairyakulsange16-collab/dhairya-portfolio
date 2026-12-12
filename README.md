@@ -1,6 +1,6 @@
 # Dhairya | Video Editor, Cameraman & Content Creator Portfolio
 
-A modern, cinematic portfolio website built for **Dhairya** — Video Editor & Cameraman based in Nagpur, India. Showcasing 53 authentic commercial productions, viral short-form reels, brand campaigns, and on-location cinematographic films.
+A modern, cinematic portfolio website built for **Dhairya** — Video Editor & Cameraman based in Nagpur, India. Showcasing 37 authentic commercial productions, viral short-form reels, brand campaigns, and on-location cinematographic films across 7 categories.
 
 ---
 

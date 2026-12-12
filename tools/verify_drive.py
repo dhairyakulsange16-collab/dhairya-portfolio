@@ -23,9 +23,17 @@ mismatches = 0
 
 with open(os.path.join(workspace, "tools", "manual-sources.json"), encoding="utf-8") as manifest:
     expected_manual = {item["id"] for item in json.load(manifest) if item.get("approved")}
+
+removed_path = os.path.join(workspace, "tools", "removed-videos.json")
+removed_drive_ids = set()
+if os.path.exists(removed_path):
+    with open(removed_path, encoding="utf-8") as rf:
+        removed_drive_ids = {item["driveFileId"] for item in json.load(rf) if item.get("driveFileId")}
+
+expected_active_drive = set(drive_file_map) - removed_drive_ids
 actual_manual = {p["id"] for p in projects if p.get("source") == "manual-local"}
 actual_drive = {p["driveFileId"] for p in projects if p.get("source") != "manual-local"}
-mismatches += len(actual_manual ^ expected_manual) + len(actual_drive ^ set(drive_file_map))
+mismatches += len(actual_manual ^ expected_manual) + len(actual_drive ^ expected_active_drive)
 mismatches += len(projects) - len({p["id"] for p in projects})
 
 for directory, _, filenames in os.walk(os.path.join(workspace, "public", "assets")):
