@@ -91,30 +91,30 @@ export function Services() {
           return (
             <div
               key={service.title}
-              className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-accent/40 transition-all duration-300"
+              className="glass-card glass-card-lift rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-accent/40"
             >
               {/* Subtle accent corner glow */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl group-hover:bg-accent/15 transition-colors pointer-events-none" />
 
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-[#030712] border border-white/10 flex items-center justify-center text-accent group-hover:border-accent/50 group-hover:scale-105 transition-all shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-[#030712] border border-white/10 flex items-center justify-center text-accent group-hover:border-accent/50 group-hover:scale-105 transition-transform shadow-md">
                     <IconComponent className="w-6 h-6" />
                   </div>
-                  <span className="text-xs font-mono text-zinc-500 tracking-wider">
+                  <span className="text-xs font-mono text-zinc-400 tracking-wider">
                     0{index + 1}
                   </span>
                 </div>
 
-                <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1">
+                <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1.5">
                   {service.tagline}
                 </span>
 
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-3">
+                <h3 className="font-display text-lg sm:text-xl font-semibold text-white tracking-tight mb-3">
                   {service.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
+                <p className="text-sm text-zinc-300 leading-relaxed mb-6">
                   {service.description}
                 </p>
               </div>

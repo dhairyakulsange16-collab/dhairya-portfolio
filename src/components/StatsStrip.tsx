@@ -93,18 +93,18 @@ export function StatsStrip() {
             return (
               <div
                 key={stat.label}
-                className="glass-card p-6 rounded-2xl flex flex-col items-center text-center group"
+                className="glass-card glass-card-lift p-6 rounded-2xl flex flex-col items-center text-center group"
               >
                 <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-accent mb-3 group-hover:scale-105 transition-transform">
                   <IconComponent className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-light sm:font-normal text-white tracking-[-0.02em] text-gradient-cyan">
+                <div className="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-white tracking-[-0.02em] text-gradient-cyan">
                   <Counter end={stat.value} suffix={stat.suffix} />
                 </div>
                 <span className="text-xs sm:text-sm font-medium text-zinc-200 mt-2">
                   {stat.label}
                 </span>
-                <span className="text-[11px] text-muted-text mt-0.5 font-light">
+                <span className="text-xs text-zinc-400 mt-1 font-normal">
                   {stat.sublabel}
                 </span>
               </div>

@@ -81,19 +81,23 @@ body {
 }
 
 .glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 32px rgba(0, 0, 0, 0.35);
   border-radius: 18px;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(34, 211, 238, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 25px -2px rgba(34, 211, 238, 0.28), 0 12px 40px rgba(0, 0, 0, 0.45);
+  border-color: rgba(34, 211, 238, 0.42);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 24px -2px rgba(34, 211, 238, 0.24), 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card-lift:hover {
+  transform: translateY(-2px);
 }
 
 /* Minimalist Button Styles */
@@ -101,24 +105,34 @@ body {
   background: #FFFFFF;
   color: #020308;
   font-weight: 500;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .btn-primary-pill:hover {
   background: #B7DDF0;
-  box-shadow: 0 0 20px rgba(183, 221, 240, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(183, 221, 240, 0.42);
+}
+
+.btn-primary-pill:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .btn-secondary-pill {
   background: transparent;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .btn-secondary-pill:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-pill:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 /* Cyan & Blue Glows */
@@ -324,9 +338,33 @@ body {
 /* --------------------------------------------------------------------------
    Reduced Motion: 3x slower durations rather than freezing
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Hero Entrance & Reduced Motion
+   -------------------------------------------------------------------------- */
+@keyframes heroEnter {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --bg-speed: 0.33;
+  }
+  .hero-enter {
+    animation: none;
+  }
+  .glass-card-lift:hover,
+  .btn-primary-pill:hover,
+  .btn-secondary-pill:hover {
+    transform: none;
   }
 }
 

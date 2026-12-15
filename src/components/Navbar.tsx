@@ -68,7 +68,7 @@ export function Navbar() {
           {/* Brand Logo with Avatar Anchor */}
           <Link
             href="#"
-            className="group flex items-center gap-2.5 tracking-tight text-white"
+            className="group flex items-center gap-2.5 tracking-tight text-white rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20 p-0.5 bg-black/40 group-hover:border-accent group-hover:shadow-[0_0_12px_rgba(34,211,238,0.5)] transition-all">
               <img
@@ -92,7 +92,7 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-xs px-4 py-1.5 rounded-full transition-all duration-200 ${
+                  className={`text-xs px-4 py-1.5 rounded-full transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? "bg-white/[0.12] text-white border border-white/20 shadow-sm font-medium"
                       : "text-muted-text hover:text-white hover:bg-white/[0.05] font-normal"
@@ -125,7 +125,7 @@ export function Navbar() {
           {/* Mobile Hamburger Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-surface border border-surface-border text-white focus:outline-none"
+            className="md:hidden p-2 rounded-lg bg-surface border border-surface-border text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 text-accent" /> : <Menu className="w-5 h-5" />}

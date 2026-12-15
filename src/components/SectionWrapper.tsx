@@ -23,7 +23,7 @@ export function SectionWrapper({
   return (
     <section
       id={id}
-      className={cn("relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto", className)}
+      className={cn("relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.06]", className)}
       {...props}
     >
       {(badge || title || subtitle) && (
@@ -34,18 +34,18 @@ export function SectionWrapper({
           )}
         >
           {badge && (
-            <div className={cn("inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase mb-4 bg-white/[0.04] border border-white/10 text-accent backdrop-blur-md", align === "center" && "mx-auto")}>
+            <div className={cn("inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium tracking-wider uppercase mb-4 bg-white/[0.04] border border-white/10 text-accent backdrop-blur-md", align === "center" && "mx-auto")}>
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               {badge}
             </div>
           )}
           {title && (
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light sm:font-normal tracking-[-0.03em] text-white">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] text-white leading-[1.08]">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="mt-4 text-base sm:text-lg text-muted-text font-light sm:font-normal leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-muted-text font-normal leading-relaxed">
               {subtitle}
             </p>
           )}

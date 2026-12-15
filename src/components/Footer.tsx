@@ -69,7 +69,7 @@ export function Footer() {
           <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
             <div className="text-xs">
-              <span className="block text-zinc-500 font-mono text-[10px] uppercase">
+              <span className="block text-zinc-400 font-mono text-[11px] uppercase">
                 Nagpur, India (IST)
               </span>
               <span className="font-mono text-zinc-200 font-medium">{time || "Loading..."}</span>
@@ -125,7 +125,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Credits & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {new Date().getFullYear()} Dhairya. All rights reserved. Video Editor & Cameraman.</p>
 
           <button

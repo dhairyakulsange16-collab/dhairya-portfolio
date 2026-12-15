@@ -41,7 +41,7 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[92vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-14 sm:pb-20 overflow-hidden bg-transparent">
-      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center hero-enter">
         {/* Animated PFP Avatar with Soft Cyan Glow Ring */}
         <div className="relative mb-5 sm:mb-8 group">
           {/* Animated Cyan Glow Outer Ring */}
@@ -65,12 +65,12 @@ export function Hero() {
         </div>
 
         {/* Big Name & Dynamic Tagline (Refined Typography) */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light sm:font-normal tracking-[-0.03em] text-white uppercase leading-[0.95]">
+        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-[-0.035em] text-white uppercase leading-[0.95]">
           DHAIRYA
         </h1>
 
         <div className="mt-3 sm:mt-5 h-9 sm:h-12 flex items-center justify-center">
-          <span className="text-xl sm:text-4xl md:text-5xl font-light sm:font-normal tracking-[-0.02em] text-gradient-cyan">
+          <span className="font-display text-xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-gradient-cyan">
             {displayText}
             <span className="inline-block w-1 h-6 sm:h-10 ml-1 bg-accent animate-pulse align-middle" />
           </span>
@@ -111,7 +111,7 @@ export function Hero() {
             rel="noopener noreferrer"
             onClick={() => safeTrack("contact_click", { channel: "instagram" })}
             aria-label="Instagram Profile (@editby.dhiru)"
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:-translate-y-0.5 active:scale-95 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <InstagramIcon className="w-4 h-4" />
           </a>
@@ -122,7 +122,7 @@ export function Hero() {
             rel="noopener noreferrer"
             onClick={() => safeTrack("contact_click", { channel: "threads" })}
             aria-label="Threads Profile (@editby.dhiru)"
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:-translate-y-0.5 active:scale-95 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ThreadsIcon className="w-4 h-4" />
           </a>
@@ -133,7 +133,7 @@ export function Hero() {
             rel="noopener noreferrer"
             onClick={() => safeTrack("contact_click", { channel: "x" })}
             aria-label="X Profile (@editbydhiru)"
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:-translate-y-0.5 active:scale-95 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <XIcon className="w-4 h-4" />
           </a>
@@ -145,7 +145,7 @@ export function Hero() {
               openDiscord();
             }}
             aria-label="Discord Profile (User ID: 1108795562758770828)"
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-accent hover:-translate-y-0.5 active:scale-95 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] text-zinc-400 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             title="Open in Discord"
           >
             <DiscordIcon className="w-4 h-4" />

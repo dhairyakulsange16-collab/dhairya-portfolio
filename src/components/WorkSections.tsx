@@ -160,10 +160,10 @@ export function WorkSections({
           <Film className="w-3.5 h-3.5 text-accent" />
           <span>Complete Video Portfolio</span>
         </div>
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light sm:font-normal tracking-[-0.03em] text-white uppercase">
+        <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-white uppercase leading-[1.05]">
           Real Projects • Authentic Footage
         </h2>
-        <p className="mt-4 text-sm sm:text-base text-muted-text max-w-2xl mx-auto font-light sm:font-normal">
+        <p className="mt-4 text-sm sm:text-base text-muted-text max-w-2xl mx-auto font-normal leading-relaxed">
           Every video, reel, and frame below is sourced directly from client production archives across Nagpur, India, and global brands.
         </p>
 
@@ -224,13 +224,13 @@ export function WorkSections({
                       {categoryProjects.length} {categoryProjects.length === 1 ? "Video" : "Videos"}
                     </span>
                   </div>
-                  <div className="relative inline-block pb-2">
-                    <h3 className="text-2xl sm:text-3xl font-light sm:font-normal text-white tracking-tight uppercase">
+                  <div className="relative inline-block pb-2.5">
+                    <h3 className="font-display text-2xl sm:text-3xl font-medium text-white tracking-[-0.02em] uppercase">
                       {config.name}
                     </h3>
                     <div className="absolute bottom-0 left-0 w-20 h-[2px] bg-gradient-to-r from-[#1E5BFF] to-[#22D3EE] rounded-full" />
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl font-light">
+                  <p className="text-sm text-zinc-300 mt-2.5 max-w-xl font-normal leading-relaxed">
                     {config.description}
                   </p>
                 </div>
@@ -240,14 +240,14 @@ export function WorkSections({
                   <div className="flex items-center gap-2 self-start sm:self-auto">
                     <button
                       onClick={() => handleScroll(config.key, "left")}
-                      className="p-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-surface-border hover:border-accent/40 text-zinc-300 hover:text-white transition-all shadow-md active:scale-95"
+                      className="p-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-surface-border hover:border-accent/40 text-zinc-300 hover:text-white transition-all shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       aria-label="Scroll left"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleScroll(config.key, "right")}
-                      className="p-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-surface-border hover:border-accent/40 text-zinc-300 hover:text-white transition-all shadow-md active:scale-95"
+                      className="p-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-surface-border hover:border-accent/40 text-zinc-300 hover:text-white transition-all shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       aria-label="Scroll right"
                     >
                       <ChevronRight className="w-4 h-4" />

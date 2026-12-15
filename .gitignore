@@ -40,3 +40,7 @@ next-env.d.ts
 
 # Test outputs & screenshots
 tools/screenshots/
+
+# Local AI skills (do not commit)
+.agents/
+skills-lock.json

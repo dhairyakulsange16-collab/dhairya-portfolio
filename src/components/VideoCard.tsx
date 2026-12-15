@@ -142,7 +142,7 @@ export function VideoCard({
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`group relative rounded-2xl overflow-hidden cursor-pointer bg-[#050B2E]/60 border border-white/[0.08] transition-all duration-300 hover:border-accent hover:shadow-[0_0_28px_rgba(34,211,238,0.35)] shrink-0 select-none ${
+      className={`group relative rounded-2xl overflow-hidden cursor-pointer bg-[#050B2E]/60 border border-white/[0.08] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] hover:border-accent hover:shadow-[0_0_28px_rgba(34,211,238,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0 select-none ${
         isVertical
           ? "w-[240px] sm:w-[280px] aspect-[9/16]"
           : layout === "carousel"
@@ -175,7 +175,7 @@ export function VideoCard({
           priority={isPriority}
           loading={isPriority ? "eager" : "lazy"}
           fetchPriority={isPriority ? "high" : undefined}
-          className={`object-cover transition-all duration-500 ease-out group-hover:scale-105 ${
+          className={`object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] ${
             isVideoPlaying ? "opacity-0" : "opacity-100"
           }`}
         />

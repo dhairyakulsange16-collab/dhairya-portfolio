@@ -62,7 +62,7 @@ export function About() {
               </div>
 
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                <h3 className="font-display text-xl sm:text-2xl font-semibold text-white tracking-tight">
                   Hey, I&apos;m Dhairya 👋
                 </h3>
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider block mt-1">
@@ -110,10 +110,10 @@ export function About() {
             <div className="pt-2">
               <Link
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-primary-hover text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-primary/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="btn-primary-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm tracking-wide shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>Let&apos;s Work Together</span>
-                <ArrowUpRight className="w-4 h-4 text-accent" />
+                <ArrowUpRight className="w-4 h-4 text-[#020308]" />
               </Link>
             </div>
           </div>
