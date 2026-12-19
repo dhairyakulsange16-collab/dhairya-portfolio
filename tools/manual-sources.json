@@ -201,5 +201,37 @@
     "approved": true,
     "dateAdded": "2026-12-19",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "talking-head-videos-play-to-your-strengths",
+    "title": "Play To Your Strengths",
+    "originalPath": "E:\\\\Dhairya\\\\Work\\\\GPT ASTRA MOTION DESING\\\\Final\\\\Play_To_Your_Strengths.mp4",
+    "fileName": "Play_To_Your_Strengths.mp4",
+    "destinationPreview": "/assets/talking-head-videos/play-to-your-strengths-prev.mp4",
+    "destinationSd": "/assets/talking-head-videos/play-to-your-strengths-sd.mp4",
+    "destinationHd": "/raw/hd-archive/talking-head-videos/play-to-your-strengths-hd.mp4",
+    "destinationPosterSm": "/assets/talking-head-videos/play-to-your-strengths-poster-sm.webp",
+    "destinationPosterLg": "/assets/talking-head-videos/play-to-your-strengths-poster-lg.webp",
+    "category": "Talking Head & Reels",
+    "displayCategory": "Talking Head & Founder Reels",
+    "approved": true,
+    "dateAdded": "2026-12-19",
+    "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "talking-head-videos-career-sparks-online-degrees",
+    "title": "Career Sparks - Online Degrees",
+    "originalPath": "E:\\\\Dhairya\\\\Work\\\\GPT ASTRA MOTION DESING\\\\Final\\\\CAREER SPARKS  -  Online Degrees_2.mp4",
+    "fileName": "CAREER SPARKS  -  Online Degrees_2.mp4",
+    "destinationPreview": "/assets/talking-head-videos/career-sparks-online-degrees-prev.mp4",
+    "destinationSd": "/assets/talking-head-videos/career-sparks-online-degrees-sd.mp4",
+    "destinationHd": "/raw/hd-archive/talking-head-videos/career-sparks-online-degrees-hd.mp4",
+    "destinationPosterSm": "/assets/talking-head-videos/career-sparks-online-degrees-poster-sm.webp",
+    "destinationPosterLg": "/assets/talking-head-videos/career-sparks-online-degrees-poster-lg.webp",
+    "category": "Talking Head & Reels",
+    "displayCategory": "Talking Head & Founder Reels",
+    "approved": true,
+    "dateAdded": "2026-12-19",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
