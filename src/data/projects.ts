@@ -1,6 +1,7 @@
 export interface Project {
   id: string;
   title: string;
+  originalTitle?: string;
   category: string;
   folder: string;
   folderSlug: string;
@@ -347,8 +348,64 @@ export const PROJECTS: Project[] = [
     "blurDataURL": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJaACdMoR3A8AgwHXYLFGilxDLn4B6zQAtlAAA/rX3YnnESsFohhxfOkPOddAbWpS2QbcFtIRbe5VBHeaOWurNMGuiDXaV6c65ru0NsvkyPYzQSmmgaH5Gd3UsR0XToZb43NYvc1voWhWwLSFCHdkquJ7uYqDah2ZB4ejaTuGyOgsfFcJpt68RcZXy0At/S4+MYlZIyXfCodF/8mXuuktg7LQj/VEsh35AAAAA"
   },
   {
+    "id": "gaming-content-gaming-v23",
+    "title": "Gaming Short 1",
+    "category": "Gaming Content",
+    "folder": "Gaming Content",
+    "folderSlug": "gaming-content",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "posterPath": "/assets/gaming-content/gaming-v23-poster-lg.webp",
+    "duration": "0:20",
+    "durationSec": 20.4,
+    "resolution": "1080x1920",
+    "sizeFormatted": "3.9 MB",
+    "driveFileId": "manual-local-gaming-v23",
+    "driveFileName": "v23.mp4",
+    "tags": [
+      "Gaming",
+      "Short",
+      "Edit"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-12-19",
+    "previewSrc": "/assets/gaming-content/gaming-v23-prev.mp4",
+    "sdSrc": "/assets/gaming-content/gaming-v23-sd.mp4",
+    "posterSm": "/assets/gaming-content/gaming-v23-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/gaming-v23-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBACdASoQABwAPtFUo0uoJKMhsAgBABoJQBie+ABe1qFRmbz/5xZihwXUAP70i/9/+YSw26sKX9rNKQ5N+un83+MJ3M9kzd9M5TAt2YWYwupX62WcBuJxNLbYGsCf3W4xG+jqQX+0s+1nkSrNjk195NT4XuI/ltZ7refxHy9td3+dgT8EOf9Yr2RPnGMeQvWsPFXpGmn3nQXfXhh9jnPCxH7uYaoL6eWlbAwEAAA="
+  },
+  {
+    "id": "gaming-content-gaming-v24-1",
+    "title": "Gaming Short 2",
+    "category": "Gaming Content",
+    "folder": "Gaming Content",
+    "folderSlug": "gaming-content",
+    "aspect": "9:16",
+    "orientation": "9:16 Vertical",
+    "posterPath": "/assets/gaming-content/gaming-v24-1-poster-lg.webp",
+    "duration": "0:39",
+    "durationSec": 39.3,
+    "resolution": "1080x1920",
+    "sizeFormatted": "7.5 MB",
+    "driveFileId": "manual-local-gaming-v24-1",
+    "driveFileName": "v24_1.mp4",
+    "tags": [
+      "Gaming",
+      "Short",
+      "Edit"
+    ],
+    "source": "manual-local",
+    "dateAdded": "2026-12-19",
+    "previewSrc": "/assets/gaming-content/gaming-v24-1-prev.mp4",
+    "sdSrc": "/assets/gaming-content/gaming-v24-1-sd.mp4",
+    "posterSm": "/assets/gaming-content/gaming-v24-1-poster-sm.webp",
+    "posterLg": "/assets/gaming-content/gaming-v24-1-poster-lg.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAACQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJagCdMoBOAhANYgiAiQa1LDFq5oAh5brQtCPcAAD+6Zi33QQgFmYie1yqJwCEL2UgW9iMwpBMXrbGYS0NIvsysOBTMS1qvEdYHhvyHg1vc80URP0qaeDTR3uoHbu/6ZKpJ0+Q9oYD7Qy+kM0xwRPyGirLCTVgsi8h5ZgRttdm2yWg6ayKAateqzjug1vxnJAZeIUAB+q+/5Y0XoPomdanVw9w6vEqJA9JwyxGgzn4u7Mi2nJGFSzSB9u/3SS+nvFYayb8lsZAU2AA"
+  },
+  {
     "id": "gaming-content-steal-an-egg-admin-abuse-eggs",
-    "title": "I Opened ADMIN ABUSE Eggs in Steal an Egg!",
+    "title": "Gaming Short 3",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -373,11 +430,12 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-sd.mp4",
     "posterSm": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster-sm.webp",
     "posterLg": "/assets/gaming-content/steal-an-egg-admin-abuse-eggs-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJbACdMoR3EGQHYCuSkYxHazYDPkr1Z56AAP7okZ5cmWIHd6ODY2Fr8OO6h3HYmbPasCKyW245Wf3ixk/74CI72Z7lUWVBwooU1LO7Ow6pP4H8oLSw9WdLLy2v1slASC0k2u96DJmz23yyMz8m1c1VaGoiyi5wWYnoWhWefdAAe6jUSGyIosdC2/T62/VQzHiWXgmuPjYxYdgEBbqkxixcohrZtBgA"
+    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJbACdMoR3EGQHYCuSkYxHazYDPkr1Z56AAP7okZ5cmWIHd6ODY2Fr8OO6h3HYmbPasCKyW245Wf3ixk/74CI72Z7lUWVBwooU1LO7Ow6pP4H8oLSw9WdLLy2v1slASC0k2u96DJmz23yyMz8m1c1VaGoiyi5wWYnoWhWefdAAe6jUSGyIosdC2/T62/VQzHiWXgmuPjYxYdgEBbqkxixcohrZtBgA",
+    "originalTitle": "I Opened ADMIN ABUSE Eggs in Steal an Egg!"
   },
   {
     "id": "gaming-content-corridor-2-scariest-anomalies",
-    "title": "We Found the SCARIEST Anomalies in Corridor 2!",
+    "title": "Gaming Short 4",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -402,11 +460,12 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/corridor-2-scariest-anomalies-sd.mp4",
     "posterSm": "/assets/gaming-content/corridor-2-scariest-anomalies-poster-sm.webp",
     "posterLg": "/assets/gaming-content/corridor-2-scariest-anomalies-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoQABwAPtFYpEwoJSOiMAgBABoJZQDLLGMMc3QBV4USI3SBuAAA/mmlWfHBF0xLDnuLi5VjZt5e5hPrlbvnMUofFKEOP4pRvQ0FpXxDeQlLPMNkyFdmIYJyiCooArwZ1TWOF3iSGX4eAFGuh9ybHQE86xbgavQsgNt2NuhLBWCcbQzUigAAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoQABwAPtFYpEwoJSOiMAgBABoJZQDLLGMMc3QBV4USI3SBuAAA/mmlWfHBF0xLDnuLi5VjZt5e5hPrlbvnMUofFKEOP4pRvQ0FpXxDeQlLPMNkyFdmIYJyiCooArwZ1TWOF3iSGX4eAFGuh9ybHQE86xbgavQsgNt2NuhLBWCcbQzUigAAAA==",
+    "originalTitle": "We Found the SCARIEST Anomalies in Corridor 2!"
   },
   {
     "id": "gaming-content-mental-hospital",
-    "title": "Mental Hospital",
+    "title": "Gaming Short 5",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -430,11 +489,12 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/mental-hospital-sd.mp4",
     "posterSm": "/assets/gaming-content/mental-hospital-poster-sm.webp",
     "posterLg": "/assets/gaming-content/mental-hospital-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAAAwBQCdASoQABwAPtE4sFMoIiWjmAEAGglsACPAN5AK8D2zIHkXPnRnkjZ1C6AZfW/hsgD+9W2btKFCWLoSqsODCNtnICnLB/5C7ui/PyUuymPlSfnR+vhrhZOVQb/0uptT7T3DsgNRfK46trYE68WUUJnBwTAZVaKQvxS+c7mWS4xYOK3X25n4XXzt2XtCCXKH9cy2hxKRvMVrfC6cPyyzYvNfsEMtJB6hN8TAkN+LBlfO3FENaiuJLy8EOrf5HWk99RQyI6QY++V5vByp6SetUHCdQeNmnK09nY/s/818/w3e9O9yh8980bDNgJ9hu1q0GMh78Z+7bWG39RYAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAAAwBQCdASoQABwAPtE4sFMoIiWjmAEAGglsACPAN5AK8D2zIHkXPnRnkjZ1C6AZfW/hsgD+9W2btKFCWLoSqsODCNtnICnLB/5C7ui/PyUuymPlSfnR+vhrhZOVQb/0uptT7T3DsgNRfK46trYE68WUUJnBwTAZVaKQvxS+c7mWS4xYOK3X25n4XXzt2XtCCXKH9cy2hxKRvMVrfC6cPyyzYvNfsEMtJB6hN8TAkN+LBlfO3FENaiuJLy8EOrf5HWk99RQyI6QY++V5vByp6SetUHCdQeNmnK09nY/s/818/w3e9O9yh8980bDNgJ9hu1q0GMh78Z+7bWG39RYAAA==",
+    "originalTitle": "Mental Hospital"
   },
   {
     "id": "gaming-content-copy-of-memeso",
-    "title": "Copy of memeso",
+    "title": "Gaming Short 6",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -456,11 +516,12 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/copy-of-memeso-sd.mp4",
     "posterSm": "/assets/gaming-content/copy-of-memeso-poster-sm.webp",
     "posterLg": "/assets/gaming-content/copy-of-memeso-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkAAsBMJYwCdAEQW2MIROAA/vnKbDih/nzNUqZwngMA5kPMUQsplSOdI8QVMMLlbEM1utbMZ1RF0Ix4KgPKdMH+BwW7/h+uAAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkAAsBMJYwCdAEQW2MIROAA/vnKbDih/nzNUqZwngMA5kPMUQsplSOdI8QVMMLlbEM1utbMZ1RF0Ix4KgPKdMH+BwW7/h+uAAAA",
+    "originalTitle": "Copy of memeso"
   },
   {
     "id": "gaming-content-dattrax-1",
-    "title": "Dattrax 1",
+    "title": "Gaming Short 7",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -482,11 +543,12 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/dattrax-1-sd.mp4",
     "posterSm": "/assets/gaming-content/dattrax-1-poster-sm.webp",
     "posterLg": "/assets/gaming-content/dattrax-1-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAkAAsBMJYgCdH8EwAAo7sFb4hQAAP7R9J6Ga0koTqXA18LiPMLcCEm030O5nHscyHxpHKr1SeITPjCCIwYk8fKL7fft1tqdMfyZvb0hi7hjF58wyYRo2HMKSxdWv4O5aj+AAAA="
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAkAAsBMJYgCdH8EwAAo7sFb4hQAAP7R9J6Ga0koTqXA18LiPMLcCEm030O5nHscyHxpHKr1SeITPjCCIwYk8fKL7fft1tqdMfyZvb0hi7hjF58wyYRo2HMKSxdWv4O5aj+AAAA=",
+    "originalTitle": "Dattrax 1"
   },
   {
     "id": "gaming-content-find-a-needle-short",
-    "title": "find a needle short",
+    "title": "Gaming Short 8",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -508,11 +570,12 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/find-a-needle-short-sd.mp4",
     "posterSm": "/assets/gaming-content/find-a-needle-short-poster-sm.webp",
     "posterLg": "/assets/gaming-content/find-a-needle-short-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJagCsAy67mwvTvAD777IltzqzHQAA/vD3uchcz8Ef30/X59flV081VLd3VagV46mhnHzjoJA3ysQW+OEM6peEJMEmSm1Ui7F+yV0yNfLSJ5PwoLdNSRYtSkr1uifNL97HivKb1JtpgOvNvA8LhZwUBqFoN42n414/JL4kWHkIXkg+fyJW/wQ0brLgXO/t3/gimOAoiq2PrP31NFlBJau1GvlMpngdupQAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBACdASoQABwAPtFUo0uoJKMhsAgBABoJagCsAy67mwvTvAD777IltzqzHQAA/vD3uchcz8Ef30/X59flV081VLd3VagV46mhnHzjoJA3ysQW+OEM6peEJMEmSm1Ui7F+yV0yNfLSJ5PwoLdNSRYtSkr1uifNL97HivKb1JtpgOvNvA8LhZwUBqFoN42n414/JL4kWHkIXkg+fyJW/wQ0brLgXO/t3/gimOAoiq2PrP31NFlBJau1GvlMpngdupQAAA==",
+    "originalTitle": "find a needle short"
   },
   {
     "id": "gaming-content-s1",
-    "title": "s1",
+    "title": "Gaming Short 9",
     "category": "Gaming Content",
     "folder": "Gaming Content",
     "folderSlug": "gaming-content",
@@ -534,7 +597,8 @@ export const PROJECTS: Project[] = [
     "sdSrc": "/assets/gaming-content/s1-sd.mp4",
     "posterSm": "/assets/gaming-content/s1-poster-sm.webp",
     "posterLg": "/assets/gaming-content/s1-poster-lg.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASoQABwAPtFUo0uoJKMhsAgBABoJZgCdMoBnArQUAHvbQd5rcVBNs0M7sHF9M0UAAP7pqBdNImwkxy8HGgGfhKwPpko+p25GbIYcrqreLHDDrbEso7S0Pma6IVMrM6hx4yPeIuQfdzBulZiORQOPSgPL/ZYh+yu1jQrTVXyBSMel22HZHeu54zZ9Z2uDW+hS+ulLb0JGjvve7HAtziV8f3Rs4lw/Fk/+4v+HSy6QuckO+ID4/AX/QdSrpe1jYgPg8X4ipRm2b3V2z8q3DAA="
+    "blurDataURL": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASoQABwAPtFUo0uoJKMhsAgBABoJZgCdMoBnArQUAHvbQd5rcVBNs0M7sHF9M0UAAP7pqBdNImwkxy8HGgGfhKwPpko+p25GbIYcrqreLHDDrbEso7S0Pma6IVMrM6hx4yPeIuQfdzBulZiORQOPSgPL/ZYh+yu1jQrTVXyBSMel22HZHeu54zZ9Z2uDW+hS+ulLb0JGjvve7HAtziV8f3Rs4lw/Fk/+4v+HSy6QuckO+ID4/AX/QdSrpe1jYgPg8X4ipRm2b3V2z8q3DAA=",
+    "originalTitle": "s1"
   },
   {
     "id": "outdoor-shoot-kate-gym",

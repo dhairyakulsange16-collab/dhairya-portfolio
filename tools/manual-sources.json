@@ -169,5 +169,37 @@
     "approved": true,
     "dateAdded": "2026-12-12",
     "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "gaming-content-gaming-v23",
+    "title": "Gaming Short 1",
+    "originalPath": "E:\\\\Dhairya\\\\Editing Assets\\\\Fonts\\\\Fonts\\\\Client\\\\Yash\\\\v23\\\\v23.mp4",
+    "fileName": "v23.mp4",
+    "destinationPreview": "/assets/gaming-content/gaming-v23-prev.mp4",
+    "destinationSd": "/assets/gaming-content/gaming-v23-sd.mp4",
+    "destinationHd": "/raw/hd-archive/gaming-content/gaming-v23-hd.mp4",
+    "destinationPosterSm": "/assets/gaming-content/gaming-v23-poster-sm.webp",
+    "destinationPosterLg": "/assets/gaming-content/gaming-v23-poster-lg.webp",
+    "category": "Gaming Content",
+    "displayCategory": "Gaming Content & Highlights",
+    "approved": true,
+    "dateAdded": "2026-12-19",
+    "notes": "Approved exception: client work from local editing assets"
+  },
+  {
+    "id": "gaming-content-gaming-v24-1",
+    "title": "Gaming Short 2",
+    "originalPath": "E:\\\\Dhairya\\\\Editing Assets\\\\Fonts\\\\Fonts\\\\Client\\\\Yash\\\\v24\\\\v24_1.mp4",
+    "fileName": "v24_1.mp4",
+    "destinationPreview": "/assets/gaming-content/gaming-v24-1-prev.mp4",
+    "destinationSd": "/assets/gaming-content/gaming-v24-1-sd.mp4",
+    "destinationHd": "/raw/hd-archive/gaming-content/gaming-v24-1-hd.mp4",
+    "destinationPosterSm": "/assets/gaming-content/gaming-v24-1-poster-sm.webp",
+    "destinationPosterLg": "/assets/gaming-content/gaming-v24-1-poster-lg.webp",
+    "category": "Gaming Content",
+    "displayCategory": "Gaming Content & Highlights",
+    "approved": true,
+    "dateAdded": "2026-12-19",
+    "notes": "Approved exception: client work from local editing assets"
   }
 ]
